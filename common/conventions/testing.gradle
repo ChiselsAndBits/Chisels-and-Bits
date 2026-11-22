@@ -1,0 +1,83 @@
+/*
+ * Shared test scaffolding for all modules.
+ *
+ * Tier A: plain JVM JUnit tests in the test source set (no Minecraft boot).
+ * Tier B: Minecraft-booted JUnit via the NeoForge testJunit task.
+ * Tier C: game tests, dev-only in the test source set, run through runGameTestServer.
+ *
+ * Applied to every project from settings.gradle's gradle.beforeProject hook.
+ */
+
+def isRoot = project.path == ':'
+
+if (!isRoot) {
+    plugins.withId('java') {
+        plugins.apply('jacoco')
+
+        def junitBom = "org.junit:junit-bom:${rootProject.property('junit.version')}"
+
+        dependencies {
+            testImplementation platform(junitBom)
+            testImplementation 'org.junit.jupiter:junit-jupiter'
+            testImplementation 'org.junit.jupiter:junit-jupiter-params'
+            testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        }
+
+        tasks.withType(Test).configureEach {
+            useJUnitPlatform()
+            testLogging {
+                events 'passed', 'skipped', 'failed'
+                exceptionFormat 'full'
+            }
+        }
+    }
+
+    plugins.withId('jacoco') {
+        // The jacoco plugin wires the report to the test task only; game test and JUnit-in-Minecraft
+        // runs produce their own execution data, so the report and the ratchet need to see all of it.
+        def allExecutionData = { ->
+            tasks.withType(Test).findAll { it.jacoco.destinationFile != null }
+                 .collect { it.jacoco.destinationFile }
+        }
+
+        tasks.named('jacocoTestReport').configure {
+            dependsOn tasks.withType(Test)
+            executionData files((List<File>) allExecutionData())
+            reports {
+                xml.required = true
+                html.required = true
+                csv.required = false
+            }
+        }
+
+        // The ratchet: the committed baseline in common/coverage/baseline.json is the floor, and the build fails
+        // when measured instruction coverage drops below it. Raise the baseline in the file as coverage grows.
+        def baselineFile = rootProject.file("common/coverage/baseline.json")
+
+        tasks.named('jacocoTestCoverageVerification').configure {
+            dependsOn tasks.withType(Test)
+            executionData files((List<File>) allExecutionData())
+
+            if (baselineFile.exists()) {
+                def baseline = new groovy.json.JsonSlurper().parse(baselineFile)
+                def minimum = baseline[project.name]
+
+                if (minimum != null) {
+                    violationRules {
+                        rule {
+                            limit {
+                                counter = 'INSTRUCTION'
+                                value = 'COVEREDRATIO'
+                                minimum = minimum as double
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        tasks.named('check').configure {
+            dependsOn tasks.named('jacocoTestCoverageVerification')
+        }
+    }
+}

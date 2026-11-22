@@ -53,4 +53,5 @@ platforms {
 
 gradle.beforeProject { Project target ->
     target.apply(Map.of("from", target.rootProject.file("common/conventions/chiselsandbits.settings.codestyle-conventions.gradle")))
+    target.apply(Map.of("from", target.rootProject.file("common/conventions/testing.gradle")))
 }

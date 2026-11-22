@@ -12,6 +12,42 @@ platform {
     }
 }
 
+// Game tests live in the test source set, which loom packages as the dev-only chiselsandbits_gametest mod
+// (declared in src/test/resources/fabric.mod.json). The release jar only carries the main source set, so game
+// tests never ship. The run sets the fabric gametest properties, which Fabric's gametest module reads to turn
+// the server into a game test server.
+loom {
+    mods {
+        chiselsandbits_gametest {
+            sourceSet sourceSets.test
+        }
+    }
+    runs {
+        gameTestServer {
+            name "Game Test Server"
+            source sourceSets.test
+            environment "server"
+            mainClass = "net.fabricmc.loader.impl.launch.knot.KnotServer"
+            property "fabric-api.gametest", "1"
+            property "fabric-api.gametest.report-file", "run/gametest-report.xml"
+        }
+        gameTestClient {
+            name "Game Test Client"
+            source sourceSets.test
+            environment "client"
+            mainClass = "net.fabricmc.loader.impl.launch.knot.KnotClient"
+            property "fabric.client.gametest", "1"
+            property "fabric.client.gametest.testModResourcesPath", file("build/resources/test").absolutePath
+        }
+    }
+}
+
+// The test source set is dev-only: its game tests are packaged by loom as the chiselsandbits_gametest mod and
+// run through the gameTestServer/gameTestClient runs, so the plain test task has no JUnit suite to discover.
+tasks.named('test') {
+    failOnNoDiscoveredTests.set(false)
+}
+
 tableau {
     project {
         modId = "chiselsandbits"

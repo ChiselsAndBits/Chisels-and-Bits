@@ -36,6 +36,35 @@ tableau {
     }
 }
 
+// Game tests and JUnit-in-Minecraft live in the test source set, which is dev-only: it is never packaged into
+// the release jar. NeoGradle does not add the test source set to runs by default
+// (subsystems.conventions.sourceSets.shouldTestSourceSetBeAutomaticallyAddedToRuns is false), so both runs are
+// wired explicitly. Runs must be touched after tableau has configured the project group.
+afterEvaluate {
+    // NeoGradle packages each source set added to a run as its own mod. The test source set is the
+    // chiselsandbits_gametest mod (declared in src/test/resources/META-INF/neoforge.mods.toml), so the main
+    // chiselsandbits mod and the game tests are two separate mods in the game test run.
+    project.sourceSets.test.runs.modIdentifier = 'chiselsandbits_gametest'
+    runs {
+        named('junit') {
+            unitTestSources.add(project.sourceSets.test)
+        }
+        named('gameTestServer') {
+            modSources.add(project.sourceSets.test)
+            systemProperty 'nogui', 'true'
+        }
+    }
+
+    // The plain :test task runs the same JUnit-in-Minecraft boot as :testJunit; NeoGradle only configures the
+    // boot JVM arguments on the run-backed task, so the plain test task borrows them.
+    tasks.named('test') {
+        jvmArgs = tasks.named('testJunit').get().jvmArgs
+        testClassesDirs = files()
+        failOnNoDiscoveredTests.set(false)
+        dependsOn tasks.named('testJunit')
+    }
+}
+
 dependencies {
     includedLibraries "com.communi-suggestu.scena:neoforge:${project.property('communi.suggestu.scena.version')}"
 }

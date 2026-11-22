@@ -51,7 +51,7 @@ public class DirectionUtils {
 		} else {
 			if (MathUtil.almostEqual(scaledToOne.y(), 0)) {
 				if (MathUtil.almostEqual(scaledToOne.z(), 0)) {
-					return Optional.of(scaledToOne.z() < 0 ? Direction.WEST : Direction.EAST);
+					return Optional.of(scaledToOne.x() < 0 ? Direction.WEST : Direction.EAST);
 				} else {
 					return Optional.empty();
 				}

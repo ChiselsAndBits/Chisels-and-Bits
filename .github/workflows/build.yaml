@@ -49,5 +49,22 @@ jobs:
         env:
           VERSION: ${{ steps.extract-major-minor.outputs.joined }}.${{ steps.extract-patch.outputs.count }}
 
+      - name: Unit and integration tests
+        run: ./gradlew test :neoforge:testJunit
+        env:
+          VERSION: ${{ steps.extract-major-minor.outputs.joined }}.${{ steps.extract-patch.outputs.count }}
+
+      - name: NeoForge game tests
+        run: |
+          timeout 900 ./gradlew :neoforge:runGameTestServer || true
+          grep -q "required tests passed" neoforge/runs/gameTestServer/logs/latest.log
+        env:
+          VERSION: ${{ steps.extract-major-minor.outputs.joined }}.${{ steps.extract-patch.outputs.count }}
+
+      - name: Coverage ratchet
+        run: ./gradlew jacocoTestCoverageVerification
+        env:
+          VERSION: ${{ steps.extract-major-minor.outputs.joined }}.${{ steps.extract-patch.outputs.count }}
+
       - name: Verify code style
         run: ./gradlew immaculateCheck checkstyle
