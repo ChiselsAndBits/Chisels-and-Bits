@@ -96,6 +96,12 @@ public final class BitFixtures {
 		}
 	}
 
+	public static SimpleSnapshot seedBitAt(final int x, final int y, final int z) {
+		final SimpleSnapshot snapshot = empty();
+		set(snapshot, x, y, z, stone());
+		return snapshot;
+	}
+
 	public static Vec3 center(final int x, final int y, final int z) {
 		return new Vec3((x + 0.5) / BITS, (y + 0.5) / BITS, (z + 0.5) / BITS);
 	}

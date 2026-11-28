@@ -27,21 +27,31 @@ public final class WorldMutatorGameTest {
 		final IWorldAreaMutator mutator = MutatorFactory.getInstance().in(helper.getLevel(), absolute);
 
 		write(mutator, BitFixtures.center(0, 0, 0));
-		if (!BitFixtures.occupied(mutator.createSnapshot()).isEmpty()) {
-			helper.fail("measured contract BUG: the first bit written into an empty chiseled block is silently lost");
+
+		// The first bit written into a freshly placed empty chiseled block MUST persist; the bug under investigation
+		// silently dropped it on the primary-state flip.
+		if (!BitFixtures.occupied(mutator.createSnapshot()).contains("0,0,0")) {
+			helper.fail(
+					"the first bit (0,0,0) written into an empty chiseled block was lost (got " + BitFixtures.occupied(mutator.createSnapshot()) + ")");
 			return;
 		}
 
 		write(mutator, BitFixtures.center(BITS - 1, BITS - 1, BITS - 1));
-		if (!BitFixtures.occupied(mutator.createSnapshot()).equals(Set.of((BITS - 1) + "," + (BITS - 1) + "," + (BITS - 1)))) {
-			helper.fail("measured contract BUG: only a later same-primary write survives after the first bit is lost (got " + BitFixtures.occupied(mutator.createSnapshot()) + ")");
+
+		// A later write into a different bit must accumulate alongside the first, not replace it.
+		if (!BitFixtures.occupied(mutator.createSnapshot()).equals(Set.of("0,0,0", (BITS - 1) + "," + (BITS - 1) + "," + (BITS - 1)))) {
+			helper.fail(
+					"the later bit replaced the first instead of accumulating (got " + BitFixtures.occupied(mutator.createSnapshot()) + ")");
 			return;
 		}
 
 		write(mutator, BitFixtures.center(7, 8, 9));
+
 		final Set<String> bits = BitFixtures.occupied(mutator.createSnapshot());
-		if (!bits.equals(Set.of((BITS - 1) + "," + (BITS - 1) + "," + (BITS - 1), "7,8,9"))) {
-			helper.fail("measured contract BUG: subsequent same-primary bits accumulate once a primary is established (got " + bits + ")");
+
+		// All three writes must coexist in the single block's storage.
+		if (!bits.equals(Set.of("0,0,0", (BITS - 1) + "," + (BITS - 1) + "," + (BITS - 1), "7,8,9"))) {
+			helper.fail("expected all three bits to coexist but got " + bits);
 			return;
 		}
 
@@ -69,14 +79,18 @@ public final class WorldMutatorGameTest {
 		);
 
 		final Set<String> firstBits = BitFixtures.occupied(MutatorFactory.getInstance().in(helper.getLevel(), firstAbsolute).createSnapshot());
-		if (!firstBits.isEmpty()) {
-			helper.fail("measured contract BUG: the origin bit written into the first empty block is silently lost (got " + firstBits + ")");
+
+		// The origin bit must land in the first block's storage; a lost first bit is exactly the bug under fix.
+		if (!firstBits.equals(Set.of("0,0,0"))) {
+			helper.fail("the origin bit (0,0,0) was not retained in the first block after a wrapping write (got " + firstBits + ")");
 			return;
 		}
 
 		final Set<String> secondBits = BitFixtures.occupied(MutatorFactory.getInstance().in(helper.getLevel(), secondAbsolute).createSnapshot());
-		if (!secondBits.isEmpty()) {
-			helper.fail("measured contract BUG: the boundary bit written into the second empty block is silently lost (got " + secondBits + ")");
+
+		// The boundary bit must land in the second block's storage, not be lost to a primary-state flip.
+		if (!secondBits.contains("0,0,0")) {
+			helper.fail("the boundary bit written into the second empty block was lost (got " + secondBits + ")");
 			return;
 		}
 

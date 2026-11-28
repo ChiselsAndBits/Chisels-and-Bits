@@ -4,7 +4,6 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.TreeSet;
 
-import mod.chiselsandbits.api.blockinformation.BlockInformation;
 import mod.chiselsandbits.api.exceptions.SpaceOccupiedException;
 import mod.chiselsandbits.api.multistate.snapshot.IMultiStateSnapshot;
 import mod.chiselsandbits.block.entities.ChiseledBlockEntity;
@@ -31,7 +30,6 @@ public final class Levels {
 		helper.setBlock(pos, ModBlocks.CHISELED_BLOCK.get().defaultBlockState());
 
 		final ChiseledBlockEntity entity = helper.getBlockEntity(pos, ChiseledBlockEntity.class);
-		entity.initializeWith(BlockInformation.AIR);
 
 		snapshot.stream().forEach(entry -> {
 			if (!entry.getBlockInformation().isAir()) {

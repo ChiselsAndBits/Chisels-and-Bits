@@ -44,7 +44,7 @@ public final class BlockNeighborhoodBuilderGameTest {
 		final IBlockNeighborhood neighborhood = BlockNeighborhoodBuilder.getInstance()
 				.build(stateProvider, null);
 
-		if (!neighborhood.getBlockInformation(Direction.UP).isAir()) {
+		if (neighborhood.getBlockInformation(Direction.UP).isAir()) {
 			helper.fail("measured contract BUG: the provider's UP state (stone) was not selected");
 			return;
 		}

@@ -5,7 +5,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-LOG=$(mktemp /tmp/fabric-client-gametest-XXXXXX.log)
+LOG=$(mktemp /tmp/fabric-client-gametest-XXXXXX)
 
 env -u CI ./gradlew :fabric:runGameTestClient --console=plain > "$LOG" 2>&1 || {
 	echo "fabric client game tests FAILED (gradle exit non-zero); log: $LOG"

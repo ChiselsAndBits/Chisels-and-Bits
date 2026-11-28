@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import mod.chiselsandbits.inventory.bit.SlottedBitInventory;
 import mod.chiselsandbits.multistate.snapshot.SimpleSnapshot;
-
 import org.junit.jupiter.api.Test;
 
 /**

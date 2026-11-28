@@ -53,6 +53,21 @@ public final class GameTestMod {
 		FUNCTIONS.register("chisel_mode_cube", () -> ChiselModeGeometryGameTest::cube);
 		FUNCTIONS.register("neighborhood_null_producers_air", () -> BlockNeighborhoodBuilderGameTest::buildWithNullProvidersProducesAirAcrossAllDirections);
 		FUNCTIONS.register("neighborhood_state_provider", () -> BlockNeighborhoodBuilderGameTest::blockStateProviderSelectsTheTargetedDirection);
+		FUNCTIONS.register("mesher_empty_produces_no_faces", () -> MesherGeometryGameTest::mesherEmptyProducesNoFaces);
+		FUNCTIONS.register("mesher_single_bit_produces_six_unit_quads", () -> MesherGeometryGameTest::mesherSingleBitProducesSixUnitQuads);
+		FUNCTIONS.register("mesher_full_cube_produces_six_merged_planes", () -> MesherGeometryGameTest::mesherFullCubeProducesSixMergedPlanes);
+		FUNCTIONS.register("mesher_single_layer_slab_produces_mixed_outer_faces", () -> MesherGeometryGameTest::mesherSingleLayerSlabProducesMixedOuterFaces);
+		FUNCTIONS.register("net_clear_bag_gui", () -> NetRegistriesGameTest::clearBagGuiPacketRoundTripsItemStack);
+		FUNCTIONS.register("net_neighbor_block_updated", () -> NetRegistriesGameTest::neighborBlockUpdatedPacketRoundTripsFields);
+		FUNCTIONS.register("net_add_multi_state_clipboard", () -> NetRegistriesGameTest::addMultiStateItemStackToClipboardPacketRoundTripsSnapshot);
+		FUNCTIONS.register("printer_produces_chiseled_block", () -> PrinterGameTest::printerProducesChiseledBlock);
+		FUNCTIONS.register("pattern_places_bits_into_empty_space", () -> PatternPlacementGameTest::patternPlacesBitsIntoEmptySpace);
+		FUNCTIONS.register("pattern_merge_writes_bits", () -> PatternPlacementGameTest::patternMergeWritesBitsIntoChiseledBlock);
+		FUNCTIONS.register("pattern_rejects_plain_block", () -> PatternPlacementGameTest::patternRejectedOnPlainBlock);
+		FUNCTIONS.register("light_glowstone_bit_emits_full_emission", () -> LightParityGameTest::glowstoneBitEmitsFullEmissionLevel);
+		FUNCTIONS.register("light_stone_bit_blocks_skylight_does_not_block_light", () -> LightParityGameTest::stoneBitBlocksSkylightDoesNotBlockLight);
+		FUNCTIONS.register("light_vine_bit_propagates_skylight", () -> LightParityGameTest::vineBitPropagatesSkylight);
+		FUNCTIONS.register("config_defaults_match_documented_values", () -> ConfigDefaultsGameTest::configDefaultsMatchDocumentedValues);
 		modBus.addListener((Consumer<RegisterGameTestsEvent>) GameTestMod::registerTests);
 		NeoForge.EVENT_BUS.addListener((Consumer<ServerStartedEvent>) event ->
 				EmptyStructureTemplate.register(event.getServer(), identifier(STRUCTURE)));
@@ -78,6 +93,21 @@ public final class GameTestMod {
 		registerScene(event, environment, "chisel_mode_cube");
 		registerScene(event, environment, "neighborhood_null_producers_air");
 		registerScene(event, environment, "neighborhood_state_provider");
+		registerScene(event, environment, "mesher_empty_produces_no_faces");
+		registerScene(event, environment, "mesher_single_bit_produces_six_unit_quads");
+		registerScene(event, environment, "mesher_full_cube_produces_six_merged_planes");
+		registerScene(event, environment, "mesher_single_layer_slab_produces_mixed_outer_faces");
+		registerScene(event, environment, "net_clear_bag_gui");
+		registerScene(event, environment, "net_neighbor_block_updated");
+		registerScene(event, environment, "net_add_multi_state_clipboard");
+		registerScene(event, environment, "printer_produces_chiseled_block");
+		registerScene(event, environment, "pattern_places_bits_into_empty_space");
+		registerScene(event, environment, "pattern_merge_writes_bits");
+		registerScene(event, environment, "pattern_rejects_plain_block");
+		registerScene(event, environment, "light_glowstone_bit_emits_full_emission");
+		registerScene(event, environment, "light_stone_bit_blocks_skylight_does_not_block_light");
+		registerScene(event, environment, "light_vine_bit_propagates_skylight");
+		registerScene(event, environment, "config_defaults_match_documented_values");
 	}
 
 	private static void registerScene(

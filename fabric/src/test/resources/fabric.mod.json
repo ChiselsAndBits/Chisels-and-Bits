@@ -12,7 +12,9 @@
       "mod.chiselsandbits.fabric.test.BitInWorldFabricGameTest"
     ],
     "fabric-client-gametest": [
-      "mod.chiselsandbits.fabric.test.BitInWorldFabricClientGameTest"
+      "mod.chiselsandbits.fabric.test.BitInWorldFabricClientGameTest",
+      "mod.chiselsandbits.fabric.test.ClipboardGameTest",
+      "mod.chiselsandbits.fabric.test.ClientShutdownGameTest"
     ]
   },
   "depends": {

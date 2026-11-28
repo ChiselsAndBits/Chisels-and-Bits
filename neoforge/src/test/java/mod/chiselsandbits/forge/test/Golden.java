@@ -62,10 +62,15 @@ public final class Golden {
 
 	private static Path moduleRoot() {
 		try {
-			// The test classes live at <module>/build/classes/java/test.
-			final Path classDir = Path.of(Golden.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+			// The game-test classpath is not under {@code <module>/build/classes}, so the module root is found
+			// by walking up to the repo root (marked by {@code gradle.properties}) and entering the neoforge module.
+			Path dir = Path.of(Golden.class.getProtectionDomain().getCodeSource().getLocation().toURI());
 
-			return classDir.getParent().getParent().getParent().getParent();
+			while (dir != null && !Files.isRegularFile(dir.resolve("gradle.properties"))) {
+				dir = dir.getParent();
+			}
+
+			return dir.resolve("neoforge");
 		} catch (final Exception e) {
 			throw new IllegalStateException("Can not locate the module root from " + Golden.class, e);
 		}

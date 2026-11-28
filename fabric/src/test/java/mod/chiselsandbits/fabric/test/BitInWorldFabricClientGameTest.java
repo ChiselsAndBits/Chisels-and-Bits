@@ -69,10 +69,6 @@ public final class BitInWorldFabricClientGameTest implements FabricClientGameTes
 		System.out.println("FABRIC-CLIENT-GAMETEST PASSED bit round trip at " + TARGET.toShortString());
 
 		world.close();
-
-		// The harness returns to the title screen when the test ends; stop the client so the
-		// scripted check terminates instead of idling at the menu.
-		context.runOnClient(client -> client.stop());
 	}
 
 	private static BlockInformation stone() {
