@@ -571,7 +571,6 @@ public class ChiseledBlockEntity extends BlockEntity implements
 		if (getLevel() == null) {
 			return;
 		}
-		final int beIdBefore = System.identityHashCode(getWorld().getBlockEntity(getBlockPos()));
 
 		this.storage.setBlockInformation(
 				inAreaPos.getX(),
@@ -586,9 +585,6 @@ public class ChiseledBlockEntity extends BlockEntity implements
 			mutableStatistics.onBlockStateAdded(level, newInformation, inAreaPos, shouldUpdateWorld());
 		} else if (!newInformation.isAir() && !information.isAir()) {
 			mutableStatistics.onBlockStateReplaced(level, information, newInformation, inAreaPos, shouldUpdateWorld());
-		}
-		if (getLevel() != null) {
-			System.out.println("PROBE SAIT pos=" + inAreaPos + " beforeBe=0x" + Integer.toHexString(beIdBefore) + " afterBe=0x" + Integer.toHexString(System.identityHashCode(getWorld().getBlockEntity(getBlockPos()))) + " storageStone=" + !this.storage.getBlockInformation(inAreaPos.getX(), inAreaPos.getY(), inAreaPos.getZ()).isAir());
 		}
 
 		if (getLevel() != null) {
@@ -1312,14 +1308,15 @@ public class ChiseledBlockEntity extends BlockEntity implements
 					IStateVariantManager.getInstance().setFullBlock(levelAccessor, inWorldPos, primaryState);
 				} else if (currentPrimary != primaryState) {
 					final Optional<Block> optionalWithConvertedBlock = IConversionManager.getInstance().getChiseledVariantOf(this.primaryState.blockState());
-			final int beBefore = System.identityHashCode(levelAccessor.getBlockEntity(inWorldPos));
-					optionalWithConvertedBlock.ifPresent(convertedBlock -> levelAccessor.setBlock(
+					// A redundant self-replacement onto the same chiseled block recreates an empty BE and orphans the storage we just wrote, so only replace when the converted variant differs from what is here.
+					if (optionalWithConvertedBlock.isPresent() && optionalWithConvertedBlock.get() != levelAccessor.getBlockState(inWorldPos).getBlock()) {
+						final Block convertedBlock = optionalWithConvertedBlock.get();
+						levelAccessor.setBlock(
 							inWorldPos,
 							convertedBlock.defaultBlockState(),
 							Block.UPDATE_ALL
-					));
-			final int beAfter = System.identityHashCode(levelAccessor.getBlockEntity(inWorldPos));
-			System.out.println("PROBE UPS conv pos=" + inWorldPos + " curPrimary=" + currentPrimary.blockState().getBlock() + " newPrimary=" + primaryState.blockState().getBlock() + " beforeBe=0x" + Integer.toHexString(beBefore) + " afterBe=0x" + Integer.toHexString(beAfter));
+						);
+					}
 				}
 			}
 		}
