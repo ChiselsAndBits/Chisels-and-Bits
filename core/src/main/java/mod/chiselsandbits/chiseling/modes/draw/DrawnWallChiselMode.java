@@ -332,12 +332,17 @@ public class DrawnWallChiselMode extends AbstractCustomRegistryEntry implements 
 		}
 
 		private List<Vec3i> calculateIncludedPositions() {
+			final int verticalFrom = height < 0 ? (int) Math.ceil(height) + 1 : 0;
+			final int verticalTo = height < 0 ? 0 : (int) Math.floor(height) - 1;
+
 			return anchors.stream()
 					.flatMap(i -> {
 						final Stream.Builder<Vec3i> builder = Stream.builder();
 
 						for (int j = -extensionWidth; j <= extensionWidth; j++) {
-							builder.add(getOffsetPosition(i, j, axis));
+							for (int k = verticalFrom; k <= verticalTo; k++) {
+								builder.add(getOffsetPosition(i, j, axis).offset(0, k, 0));
+							}
 						}
 
 						return builder.build();
@@ -352,7 +357,7 @@ public class DrawnWallChiselMode extends AbstractCustomRegistryEntry implements 
 			}
 
 			final Vec3 pos = inWorldStateEntryInfo.getInWorldStartPoint().multiply(StateEntrySize.current().getBitsPerBlockSideScalingVector());
-			final Vec3i candidatePos = VectorUtils.toInteger(pos.x(), this.origin.getY(), pos.z());
+			final Vec3i candidatePos = VectorUtils.toInteger(pos.x(), pos.y(), pos.z());
 
 			final boolean included = this.included.contains(candidatePos);
 

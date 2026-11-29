@@ -61,6 +61,13 @@ jobs:
         env:
           VERSION: ${{ steps.extract-major-minor.outputs.joined }}.${{ steps.extract-patch.outputs.count }}
 
+      - name: NeoForge config-clamp game tests
+        run: |
+          timeout 900 ./gradlew -PconfigClamp :neoforge:runGameTestServer || true
+          grep -q "required tests passed" neoforge/runs/gameTestServer/logs/latest.log
+        env:
+          VERSION: ${{ steps.extract-major-minor.outputs.joined }}.${{ steps.extract-patch.outputs.count }}
+
       - name: Coverage ratchet
         run: ./gradlew jacocoTestCoverageVerification
         env:

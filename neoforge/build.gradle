@@ -52,6 +52,9 @@ afterEvaluate {
         named('gameTestServer') {
             modSources.add(project.sourceSets.test)
             systemProperty 'nogui', 'true'
+            if (project.hasProperty('configClamp')) {
+                systemProperty 'chiselsandbits.config.clamp', 'true'
+            }
         }
     }
 
@@ -62,6 +65,46 @@ afterEvaluate {
         testClassesDirs = files()
         failOnNoDiscoveredTests.set(false)
         dependsOn tasks.named('testJunit')
+    }
+
+    // The game test run needs a known server config: the default gate writes the documented defaults, and the
+    // config-clamp gate (-PconfigClamp) writes out-of-range values that GameTestMod then asserts are clamped,
+    // with the config-sensitive tests gated off. The input property makes the task re-run when the gate flips.
+    def clampConfig = layout.projectDirectory.file('runs/gameTestServer/config/chiselsandbits-server.toml')
+    def clampMode = project.hasProperty('configClamp')
+
+    def prepareConfig = tasks.register('prepareGameTestConfig') {
+        inputs.property('configClamp', clampMode)
+        outputs.file(clampConfig)
+
+        doLast {
+            clampConfig.asFile.parentFile.mkdirs()
+            if (clampMode) {
+                clampConfig.asFile.text = "[balancing]\n" +
+                        "\tbit-bag-stack-size = 10\n" +
+                        "\tchange-tracker-size = 500\n" +
+                        "\tlight-factor-multiplier = -1.0\n" +
+                        "\n" +
+                        "[style]\n" +
+                        "\tbit-size = \"ONE_EIGHTH\"\n"
+            } else {
+                clampConfig.asFile.text = "[balancing]\n" +
+                        "\tblacklist-random-ticking-blocks = false\n" +
+                        "\tenable-compatibility-mode = false\n" +
+                        "\tbit-bag-stack-size = 512\n" +
+                        "\tchange-tracker-size = 20\n" +
+                        "\tdelete-excess-bits = true\n" +
+                        "\tlight-factor-multiplier = 1.0\n" +
+                        "\trequire-chisel-in-off-hand-for-bit-breaking = false\n" +
+                        "\n" +
+                        "[style]\n" +
+                        "\tbit-size = \"ONE_SIXTEENTH\"\n"
+            }
+        }
+    }
+
+    tasks.named('runGameTestServer') {
+        dependsOn prepareConfig
     }
 }
 

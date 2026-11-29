@@ -35,14 +35,17 @@ if (!isRoot) {
     plugins.withId('jacoco') {
         // The jacoco plugin wires the report to the test task only; game test and JUnit-in-Minecraft
         // runs produce their own execution data, so the report and the ratchet need to see all of it.
+        // Jacoco fills destinationFile only when a test task executes, so the file set is resolved at
+        // execution time from the conventional destination path, keeping only the files that exist.
         def allExecutionData = { ->
-            tasks.withType(Test).findAll { it.jacoco.destinationFile != null }
-                 .collect { it.jacoco.destinationFile }
+            tasks.withType(Test)
+                    .collect { layout.buildDirectory.file("jacoco/${it.name}.exec").get().asFile }
+                    .findAll { it.exists() }
         }
 
         tasks.named('jacocoTestReport').configure {
             dependsOn tasks.withType(Test)
-            executionData files((List<File>) allExecutionData())
+            executionData.from(project.provider(allExecutionData))
             reports {
                 xml.required = true
                 html.required = true
@@ -56,19 +59,23 @@ if (!isRoot) {
 
         tasks.named('jacocoTestCoverageVerification').configure {
             dependsOn tasks.withType(Test)
-            executionData files((List<File>) allExecutionData())
+            executionData.from(project.provider(allExecutionData))
 
             if (baselineFile.exists()) {
-                def baseline = new groovy.json.JsonSlurper().parse(baselineFile)
-                def minimum = baseline[project.name]
+                // Read through the provider API so the configuration cache tracks the baseline file: changing
+                // the floor invalidates the cached task graph, and the ratchet re-measures against the new value.
+                def baselineContents = providers.fileContents(
+                        rootProject.layout.projectDirectory.file("common/coverage/baseline.json")
+                ).asText
+                def floorRatio = new groovy.json.JsonSlurper().parseText(baselineContents.get())[project.name]
 
-                if (minimum != null) {
+                if (floorRatio != null) {
                     violationRules {
                         rule {
                             limit {
                                 counter = 'INSTRUCTION'
                                 value = 'COVEREDRATIO'
-                                minimum = minimum as double
+                                setMinimum(floorRatio as double)
                             }
                         }
                     }
