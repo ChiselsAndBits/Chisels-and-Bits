@@ -42,8 +42,8 @@ public final class Golden {
 		if (!golden.equals(actual)) {
 			throw new AssertionError(
 					"golden mismatch for " + suite + "/" + caseName
-							+ ": recorded " + golden.size() + " entries, first difference "
-							+ firstDifference(golden, actual)
+					+ ": recorded " + golden.size() + " entries, first difference "
+					+ firstDifference(golden, actual)
 			);
 		}
 	}

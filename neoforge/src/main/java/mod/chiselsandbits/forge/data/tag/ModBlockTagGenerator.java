@@ -5,13 +5,12 @@ import java.util.concurrent.CompletableFuture;
 import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.registrars.ModBlocks;
 import mod.chiselsandbits.registrars.ModTags;
-import net.minecraft.references.BlockItemIds;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.Blocks;
 
 public class ModBlockTagGenerator extends BlockTagsProvider {
 	public ModBlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {

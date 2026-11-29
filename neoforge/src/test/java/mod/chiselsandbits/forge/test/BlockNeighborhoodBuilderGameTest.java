@@ -16,7 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
  */
 public final class BlockNeighborhoodBuilderGameTest {
 	private static final Direction[] CANONICAL = {Direction.DOWN, Direction.UP, Direction.NORTH,
-			Direction.SOUTH, Direction.EAST, Direction.WEST};
+		Direction.SOUTH, Direction.EAST, Direction.WEST};
 
 	static void buildWithNullProvidersProducesAirAcrossAllDirections(GameTestHelper helper) {
 		final IBlockNeighborhood neighborhood = BlockNeighborhoodBuilder.getInstance().build(null, null);

@@ -906,8 +906,7 @@ public enum LocalStrings {
 	/**
 	 * Translation key for the error which is displayed if the block that the player wants to export is not a multistate block; resource id {@code mod.chiselsandbits.patterns.export.failed.none-multistate-block}.
 	 */
-	CanNotExportNoneMultiStateBlock("patterns.export.failed.none-multistate-block")
-	;
+	CanNotExportNoneMultiStateBlock("patterns.export.failed.none-multistate-block");
 
 	private final String string;
 

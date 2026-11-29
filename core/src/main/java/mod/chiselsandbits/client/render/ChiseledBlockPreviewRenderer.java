@@ -16,22 +16,17 @@ import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.client.model.block.ChiseledBlockStateModelManager;
 import mod.chiselsandbits.client.model.information.ChiseledBlockModelInformation;
 import mod.chiselsandbits.client.model.parts.ChiseledBlockModelPart;
-import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.joml.Vector4f;
+import org.jspecify.annotations.NonNull;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.builders.UVPair;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.BlockQuadOutput;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
@@ -40,12 +35,15 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ChiseledBlockPreviewRenderer {
 	private static final ChiseledBlockPreviewRenderer INSTANCE = new ChiseledBlockPreviewRenderer();
@@ -79,18 +77,18 @@ public class ChiseledBlockPreviewRenderer {
 	}
 
 	public void extract(Camera camera,
-						IExtractLevelRenderStateEvent.IRenderStateStore store,
-						Vec3 targetedRenderPos,
-						ItemStack renderStack,
-						PlacementResult placementResult,
-						PlacementPreviewRenderMode success,
-						PlacementPreviewRenderMode failure,
-						boolean ignoreDepth,
-						boolean asWireframe) {
+			IExtractLevelRenderStateEvent.IRenderStateStore store,
+			Vec3 targetedRenderPos,
+			ItemStack renderStack,
+			PlacementResult placementResult,
+			PlacementPreviewRenderMode success,
+			PlacementPreviewRenderMode failure,
+			boolean ignoreDepth,
+			boolean asWireframe) {
 		final PlacementPreviewRenderMode previewRenderMode = placementResult.isSuccess() ? success : failure;
-		final RenderMode renderMode = asWireframe ?
-				RenderMode.WIREFRAME :
-				previewRenderMode.isColoredGhost() ? RenderMode.COLORED_GHOST : RenderMode.MODELLED_GHOST;
+		final RenderMode renderMode = asWireframe
+				? RenderMode.WIREFRAME
+				: previewRenderMode.isColoredGhost() ? RenderMode.COLORED_GHOST : RenderMode.MODELLED_GHOST;
 
 		final VoxelShape wireframeShape = renderStack.getItem() instanceof IWireframeProvidingItem wireframeItem
 				? wireframeItem.getWireFrame(renderStack, Minecraft.getInstance().player, null)
@@ -118,9 +116,10 @@ public class ChiseledBlockPreviewRenderer {
 	}
 
 	public void submit(SubmitNodeCollector submitNodeCollector,
-                       PoseStack poseStack,
-					   ISubmitCustomGeometryEvent.IRenderStateStore store) {
+			PoseStack poseStack,
+			ISubmitCustomGeometryEvent.IRenderStateStore store) {
 		final RenderState renderState = store.read(RENDERSTATE_ID);
+
 		if (renderState == null) {
 			return;
 		}
@@ -147,58 +146,57 @@ public class ChiseledBlockPreviewRenderer {
 	}
 
 	public void submitColoredGhost(SubmitNodeCollector submitNodeCollector,
-									PoseStack poseStack,
-									RenderState renderState) {
+			PoseStack poseStack,
+			RenderState renderState) {
 		submitNodeCollector.submitCustomGeometry(
 				poseStack,
 				renderState.ignoreDepth()
-						? ModRenderTypes.GHOST_BLOCK_COLORED_PREVIEW_ALWAYS.get()
-						: ModRenderTypes.GHOST_BLOCK_COLORED_PREVIEW.get(),
-                (pose, buffer) -> {
-                    final RandomSource random = RandomSource.create(42);
+				? ModRenderTypes.GHOST_BLOCK_COLORED_PREVIEW_ALWAYS.get()
+				: ModRenderTypes.GHOST_BLOCK_COLORED_PREVIEW.get(),
+				(pose, buffer) -> {
+					final RandomSource random = RandomSource.create(42);
 
-                    // Setup normals and shaded colors for each direction
-                    final Vector3f[] normals = getNormals(poseStack.last());
-                    final Vector3f[] shadedColors = getShadedColors(renderState.color());
+					// Setup normals and shaded colors for each direction
+					final Vector3f[] normals = getNormals(poseStack.last());
+					final Vector3f[] shadedColors = getShadedColors(renderState.color());
 
-                    // Initialize reusable renderOffset vector to avoid needless creation of new ones
-                    final Vector4f pos = new Vector4f();
+					// Initialize reusable renderOffset vector to avoid needless creation of new ones
+					final Vector4f pos = new Vector4f();
 
-                    for (final ChiseledBlockModelPart part : renderState.model().parts()) {
-                        for (final Direction direction : Direction.values()) {
-                            // Render outer directional quads
-                            random.setSeed(42L);
-                            renderQuadList(
+					for (final ChiseledBlockModelPart part : renderState.model().parts()) {
+						for (final Direction direction : Direction.values()) {
+							// Render outer directional quads
+							random.setSeed(42L);
+							renderQuadList(
 									pose.pose(),
-                                    buffer,
-                                    part.getQuads(direction),
-                                    normals,
-                                    shadedColors,
-                                    pos);
-                        }
+									buffer,
+									part.getQuads(direction),
+									normals,
+									shadedColors,
+									pos);
+						}
 
-                        // Render quads of unspecified direction
-                        random.setSeed(42L);
-                        renderQuadList(
+						// Render quads of unspecified direction
+						random.setSeed(42L);
+						renderQuadList(
 								pose.pose(),
-                                buffer,
-                                part.getQuads(null),
-                                normals,
-                                shadedColors,
-                                pos);
-                    }
-                }
-        );
+								buffer,
+								part.getQuads(null),
+								normals,
+								shadedColors,
+								pos);
+					}
+				});
 	}
 
 	public void submitModelledGhost(SubmitNodeCollector submitNodeCollector,
-									PoseStack poseStack,
-									RenderState renderState) {
+			PoseStack poseStack,
+			RenderState renderState) {
 		submitNodeCollector.submitCustomGeometry(
 				poseStack,
 				renderState.ignoreDepth()
-						? ModRenderTypes.GHOST_BLOCK_PREVIEW_GREATER.get()
-						: ModRenderTypes.GHOST_BLOCK_PREVIEW.get(),
+				? ModRenderTypes.GHOST_BLOCK_PREVIEW_GREATER.get()
+				: ModRenderTypes.GHOST_BLOCK_PREVIEW.get(),
 				(pose, buffer) -> {
 					BlockState primaryBlockState = renderState.model().key().primaryState().blockState();
 					final BlockAndTintGetter blockAndTintGetter = new SingleBlockBlockAndTintGetter.Builder()
@@ -222,19 +220,18 @@ public class ChiseledBlockPreviewRenderer {
 							primaryBlockState,
 							renderState.model(),
 							OverlayTexture.NO_OVERLAY);
-				}
-		);
+				});
 	}
 
 	public void submitWireframeGhost(SubmitNodeCollector submitNodeCollector,
-									 PoseStack poseStack,
-									 RenderState renderState) {
+			PoseStack poseStack,
+			RenderState renderState) {
 		submitNodeCollector.submitShapeOutline(
 				poseStack,
 				renderState.wireframeShape(),
 				renderState.ignoreDepth()
-						? ModRenderTypes.WIREFRAME_LINES_ALWAYS.get()
-						: ModRenderTypes.WIREFRAME_LINES.get(),
+				? ModRenderTypes.WIREFRAME_LINES_ALWAYS.get()
+				: ModRenderTypes.WIREFRAME_LINES.get(),
 				ARGB.colorFromFloat(1, renderState.color().x(), renderState.color().y(), renderState.color().z()),
 				2.5f,
 				true

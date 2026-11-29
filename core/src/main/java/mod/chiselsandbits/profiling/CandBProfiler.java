@@ -6,7 +6,6 @@ import java.util.function.Supplier;
 import mod.chiselsandbits.api.profiling.IProfiler;
 import mod.chiselsandbits.api.profiling.IProfilerResult;
 
-import net.minecraft.util.Util;
 import net.minecraft.util.profiling.ActiveProfiler;
 
 public class CandBProfiler implements IProfiler {

@@ -6,6 +6,7 @@ import mod.chiselsandbits.api.item.change.IChangeTrackingItem;
 import mod.chiselsandbits.api.item.chisel.IChiselingItem;
 import mod.chiselsandbits.api.item.click.IRightClickControllingItem;
 import mod.chiselsandbits.api.item.withmode.IWithModeItem;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -35,5 +36,5 @@ public interface IBitItem extends IRightClickControllingItem, IWithModeItem<IChi
 	void onMergeOperationWithBagEnding();
 
 	@Override
-	boolean canUse(final Player playerEntity, final ItemStack stack);
+	boolean canUse(Player playerEntity, ItemStack stack);
 }

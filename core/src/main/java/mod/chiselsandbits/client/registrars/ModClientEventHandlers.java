@@ -7,11 +7,11 @@ import mod.chiselsandbits.client.clipboard.CreativeClipboardManager;
 import mod.chiselsandbits.client.icon.IconManager;
 import mod.chiselsandbits.client.input.FrameBasedInputTracker;
 import mod.chiselsandbits.client.logic.ChiseledBlockModelUpdateHandler;
+import mod.chiselsandbits.client.logic.ItemBasedHighlightRenderHandler;
 import mod.chiselsandbits.client.logic.MeasurementTapeTickHandler;
 import mod.chiselsandbits.client.logic.MeasurementsRenderHandler;
 import mod.chiselsandbits.client.logic.MultiStateBlockPreviewRenderHandler;
 import mod.chiselsandbits.client.logic.ScrollBasedModeChangeHandler;
-import mod.chiselsandbits.client.logic.ItemBasedHighlightRenderHandler;
 import mod.chiselsandbits.client.logic.SlotOverlayRenderHandler;
 import mod.chiselsandbits.client.logic.ToolNameHighlightTickHandler;
 import mod.chiselsandbits.client.model.block.ChiseledBlockStateModel;
@@ -24,6 +24,7 @@ import mod.chiselsandbits.client.screens.pips.Torus;
 import mod.chiselsandbits.client.time.TickHandler;
 import mod.chiselsandbits.keys.KeyBindingManager;
 import mod.chiselsandbits.logic.MagnifyingGlassTooltipHandler;
+
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.chunk.LevelChunk;
 

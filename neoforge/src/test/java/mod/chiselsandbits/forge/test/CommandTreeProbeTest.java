@@ -26,7 +26,7 @@ import net.minecraft.server.permissions.PermissionSet;
  * {@link CommandBuildContext} (the {@code state} argument is {@code BlockStateArgument.block(context)}), which
  * requires booted registries, so the plain-JVM core tier cannot host this test. The tree is built with
  * {@code VanillaRegistries.createLookup()} and asserted literally: the registered root exposes the documented
- * subcommands, a real parse of {@code candb clear ...} resolves the expected node path, and the root literal is
+ * subcommands, a real parse of {@code candb clear...} resolves the expected node path, and the root literal is
  * gated on gamemaster permissions.
  */
 final class CommandTreeProbeTest {
@@ -53,7 +53,7 @@ final class CommandTreeProbeTest {
 
 		assertEquals(SUBCOMMANDS, candb.getChildren().stream().map(CommandNode::getName).sorted().toList(),
 				"the 'candb' subtree must expose the registered subcommands [got "
-						+ candb.getChildren().stream().map(CommandNode::getName).toList() + "]");
+				+ candb.getChildren().stream().map(CommandNode::getName).toList() + "]");
 	}
 
 	@Test

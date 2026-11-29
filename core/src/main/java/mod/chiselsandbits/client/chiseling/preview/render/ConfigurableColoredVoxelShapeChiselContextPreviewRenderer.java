@@ -12,6 +12,8 @@ import mod.chiselsandbits.api.config.IClientConfiguration;
 import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.client.render.ModRenderTypes;
 import mod.chiselsandbits.voxelshape.VoxelShapeManager;
+import org.jspecify.annotations.Nullable;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,14 +24,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
 
 public class ConfigurableColoredVoxelShapeChiselContextPreviewRenderer implements IChiselContextPreviewRenderer<ConfigurableColoredVoxelShapeChiselContextPreviewRenderer.RenderState> {
-
 	static Identifier ID = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "default");
 
-	public record RenderState(VoxelShape previewShape, @Nullable MutatorRenderState mutator, int inMaterialColor, int outsideMaterialColor, Vec3 position) {}
-	public record MutatorRenderState(VoxelShape mutatorShape, int mutatorColor) {}
+	public record RenderState(VoxelShape previewShape, @Nullable MutatorRenderState mutator, int inMaterialColor, int outsideMaterialColor, Vec3 position) { }
+	public record MutatorRenderState(VoxelShape mutatorShape, int mutatorColor) { }
 
 	@Override
 	public Identifier getId() {
@@ -39,8 +39,8 @@ public class ConfigurableColoredVoxelShapeChiselContextPreviewRenderer implement
 	@Override
 	public RenderState extractState(IChiselingContext context, LevelRenderState levelRenderState, ClientLevel clientLevel, Camera camera, DeltaTracker deltaTracker) {
 		if (context.getMutator().isEmpty()) {
-            throw new IllegalStateException("Cannot extract state for a context without a mutator.");
-        }
+			throw new IllegalStateException("Cannot extract state for a context without a mutator.");
+		}
 
 		final BlockPos inWorldStartPos = context.getMutator().get().getInWorldStartBlockPoint();
 		final Vec3 position = new Vec3(inWorldStartPos.getX(), inWorldStartPos.getY(), inWorldStartPos.getZ())
@@ -50,7 +50,6 @@ public class ConfigurableColoredVoxelShapeChiselContextPreviewRenderer implement
 				.get(context.getMutator().get(), context.getModeOfOperandus().isChiseling() ? CollisionType.NONE_AIR : CollisionType.ALL, false);
 
 		final VoxelShape previewShape = context.getMode().getShape(context);
-
 
 		final List<? extends Float> color = context.getModeOfOperandus() == ChiselingOperation.CHISELING
 				? IClientConfiguration.getInstance().getPreviewChiselingColor().get()
@@ -108,6 +107,7 @@ public class ConfigurableColoredVoxelShapeChiselContextPreviewRenderer implement
 				2.5f,
 				true
 		);
+
 		if (renderState.mutator() != null) {
 			submitNodeCollector.submitShapeOutline(
 					poseStack,
@@ -118,6 +118,7 @@ public class ConfigurableColoredVoxelShapeChiselContextPreviewRenderer implement
 					true
 			);
 		}
+
 		poseStack.popPose();
 	}
 

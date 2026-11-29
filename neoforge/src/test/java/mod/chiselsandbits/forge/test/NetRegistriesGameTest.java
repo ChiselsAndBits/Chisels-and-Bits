@@ -57,7 +57,6 @@ import net.minecraft.world.level.redstone.Orientation;
  * registries the test world supplies via {@code GameTestHelper#getLevel().registryAccess()}. Each packet is driven
  * directly through {@code writePayload}/{@code readPayload}: none of them declares a {@code streamCodec()}.
  *
- * <p>Registration in {@code GameTestMod} (do not edit that file):
  * <pre>
  * FUNCTIONS.register("net_clear_bag_gui", () -> NetRegistriesGameTest::clearBagGuiPacketRoundTripsItemStack);
  * FUNCTIONS.register("net_neighbor_block_updated", () -> NetRegistriesGameTest::neighborBlockUpdatedPacketRoundTripsFields);

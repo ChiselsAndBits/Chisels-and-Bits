@@ -3,6 +3,7 @@ package mod.chiselsandbits.api.client.render.preview.chiseling;
 import com.communi.suggestu.scena.core.client.event.ISubmitCustomGeometryEvent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mod.chiselsandbits.api.chiseling.IChiselingContext;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -36,8 +37,8 @@ public interface IChiselContextPreviewRenderer<T> {
 	 * @return The state of the renderer to be stored in the render state.
 	 */
 	T extractState(
-            IChiselingContext context,
-            LevelRenderState levelRenderState,
+			IChiselingContext context,
+			LevelRenderState levelRenderState,
 			ClientLevel clientLevel,
 			Camera camera,
 			DeltaTracker deltaTracker
@@ -52,9 +53,9 @@ public interface IChiselContextPreviewRenderer<T> {
 	 * @param levelRenderState The level render state.
 	 * @param store The render state store.
 	 */
-    void submit(T renderState,
-				SubmitNodeCollector submitNodeCollector,
-				PoseStack poseStack,
-				LevelRenderState levelRenderState,
-				ISubmitCustomGeometryEvent.IRenderStateStore store);
+	void submit(T renderState,
+			SubmitNodeCollector submitNodeCollector,
+			PoseStack poseStack,
+			LevelRenderState levelRenderState,
+			ISubmitCustomGeometryEvent.IRenderStateStore store);
 }

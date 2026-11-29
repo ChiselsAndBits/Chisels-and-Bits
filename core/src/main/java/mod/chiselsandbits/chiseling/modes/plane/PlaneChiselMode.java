@@ -91,7 +91,7 @@ public class PlaneChiselMode extends AbstractCustomRegistryEntry implements IChi
 						.forEach(state -> {
 							final BlockInformation currentState = state.getBlockInformation();
 
-							 context.tryDamageItemAndDoOrSetBrokenError(
+							context.tryDamageItemAndDoOrSetBrokenError(
 									() -> {
 										resultingBitCount.putIfAbsent(currentState, 0);
 										resultingBitCount.computeIfPresent(currentState, (s, currentCount) -> currentCount + 1);

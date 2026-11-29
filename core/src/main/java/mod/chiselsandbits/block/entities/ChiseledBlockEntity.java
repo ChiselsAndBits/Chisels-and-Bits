@@ -1308,13 +1308,14 @@ public class ChiseledBlockEntity extends BlockEntity implements
 					IStateVariantManager.getInstance().setFullBlock(levelAccessor, inWorldPos, primaryState);
 				} else if (currentPrimary != primaryState) {
 					final Optional<Block> optionalWithConvertedBlock = IConversionManager.getInstance().getChiseledVariantOf(this.primaryState.blockState());
+
 					// A redundant self-replacement onto the same chiseled block recreates an empty BE and orphans the storage we just wrote, so only replace when the converted variant differs from what is here.
 					if (optionalWithConvertedBlock.isPresent() && optionalWithConvertedBlock.get() != levelAccessor.getBlockState(inWorldPos).getBlock()) {
 						final Block convertedBlock = optionalWithConvertedBlock.get();
 						levelAccessor.setBlock(
-							inWorldPos,
-							convertedBlock.defaultBlockState(),
-							Block.UPDATE_ALL
+								inWorldPos,
+								convertedBlock.defaultBlockState(),
+								Block.UPDATE_ALL
 						);
 					}
 				}

@@ -27,7 +27,6 @@ import mod.chiselsandbits.api.multistate.accessor.IAreaAccessor;
 import mod.chiselsandbits.api.multistate.accessor.IStateEntryInfo;
 import mod.chiselsandbits.api.multistate.mutator.IMutatorFactory;
 import mod.chiselsandbits.api.util.IBatchMutation;
-import mod.chiselsandbits.api.util.LambdaExceptionUtils;
 import mod.chiselsandbits.api.util.LocalStrings;
 import mod.chiselsandbits.api.util.RayTracingUtils;
 import mod.chiselsandbits.api.util.VectorUtils;
@@ -109,7 +108,7 @@ public class ReplaceChiselingMode extends AbstractCustomRegistryEntry implements
 						.forEach(state -> {
 							final BlockInformation currentState = state.getBlockInformation();
 
-							 context.tryDamageItemAndDoOrSetBrokenError(
+							context.tryDamageItemAndDoOrSetBrokenError(
 									() -> {
 										resultingBitCount.putIfAbsent(currentState, 0);
 										resultingBitCount.computeIfPresent(currentState, (s, currentCount) -> currentCount + 1);

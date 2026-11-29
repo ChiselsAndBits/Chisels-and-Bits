@@ -9,7 +9,6 @@ import mod.chiselsandbits.api.item.multistate.IMultiStateItem;
 import mod.chiselsandbits.api.item.pattern.IPatternItem;
 import mod.chiselsandbits.api.item.withmode.IWithModeItem;
 import mod.chiselsandbits.api.variant.state.IStateVariantManager;
-import net.minecraft.client.renderer.state.level.LevelRenderState;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.world.InteractionHand;
@@ -163,7 +162,7 @@ public class ItemStackUtils {
 		return BlockInformation.AIR;
 	}
 
-    public static ItemStack getChiselingHeldItem(Player player) {
+	public static ItemStack getChiselingHeldItem(Player player) {
 		if (player == null) {
 			return ItemStack.EMPTY;
 		}
@@ -177,5 +176,5 @@ public class ItemStackUtils {
 		}
 
 		return ItemStack.EMPTY;
-    }
+	}
 }

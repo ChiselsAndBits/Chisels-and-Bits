@@ -22,7 +22,7 @@ final class ConfigClampGameTest {
 		if (configuration.getServer().getBagStackSize().get() != 64) {
 			helper.fail(
 					"bag stack size should clamp to the declared minimum 64, got "
-							+ configuration.getServer().getBagStackSize().get()
+					+ configuration.getServer().getBagStackSize().get()
 			);
 			return;
 		}
@@ -30,7 +30,7 @@ final class ConfigClampGameTest {
 		if (configuration.getServer().getChangeTrackerSize().get() != 40) {
 			helper.fail(
 					"change tracker size should clamp to the declared maximum 40, got "
-							+ configuration.getServer().getChangeTrackerSize().get()
+					+ configuration.getServer().getChangeTrackerSize().get()
 			);
 			return;
 		}
@@ -38,7 +38,7 @@ final class ConfigClampGameTest {
 		if (configuration.getServer().getLightFactorMultiplier().get() != 0.0) {
 			helper.fail(
 					"light factor multiplier should clamp to the declared minimum 0, got "
-							+ configuration.getServer().getLightFactorMultiplier().get()
+					+ configuration.getServer().getLightFactorMultiplier().get()
 			);
 			return;
 		}
@@ -46,7 +46,7 @@ final class ConfigClampGameTest {
 		if (configuration.getServer().getBitSize().get() != StateEntrySize.ONE_SIXTEENTH) {
 			helper.fail(
 					"an invalid bit-size enum must fall back to 1/16th bits, got "
-							+ configuration.getServer().getBitSize().get()
+					+ configuration.getServer().getBitSize().get()
 			);
 			return;
 		}

@@ -140,8 +140,8 @@ class BitDataRoundTripTest {
 
 	private static boolean isInsideUnitCube(final AABB box) {
 		return box.minX >= 0.0 && box.maxX <= 1.0
-				&& box.minY >= 0.0 && box.maxY <= 1.0
-				&& box.minZ >= 0.0 && box.maxZ <= 1.0;
+			&& box.minY >= 0.0 && box.maxY <= 1.0
+			&& box.minZ >= 0.0 && box.maxZ <= 1.0;
 	}
 
 	private static boolean isBitAligned(final AABB box) {

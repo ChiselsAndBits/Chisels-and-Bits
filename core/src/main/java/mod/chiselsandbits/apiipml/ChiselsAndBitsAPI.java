@@ -70,16 +70,15 @@ import mod.chiselsandbits.registrars.ModTags;
 import mod.chiselsandbits.registries.RegistryManager;
 import mod.chiselsandbits.stateinfo.additional.StateVariantManager;
 import mod.chiselsandbits.voxelshape.VoxelShapeManager;
+import org.jspecify.annotations.NonNull;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import org.jspecify.annotations.NonNull;
 
 @SuppressWarnings("DataFlowIssue")
 public record ChiselsAndBitsAPI(IEligibilityOptions eligibilityOptions,
-								IAdaptingBitInventoryManager adaptingBitInventoryManager,
-								IPluginDiscoverer pluginDiscoverer) implements IChiselsAndBitsAPI {
-
+		IAdaptingBitInventoryManager adaptingBitInventoryManager,
+		IPluginDiscoverer pluginDiscoverer) implements IChiselsAndBitsAPI {
 	/**
 	 * Gives access to the factory that can produce different accessors.
 	 *
@@ -295,7 +294,6 @@ public record ChiselsAndBitsAPI(IEligibilityOptions eligibilityOptions,
 	public @NonNull ISnapshotFactory getSnapshotFactory() {
 		return SnapshotFactory.getInstance();
 	}
-
 
 	@Override
 	public @NonNull IClientStateVariantManager getClientStateVariantManager() {

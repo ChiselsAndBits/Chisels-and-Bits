@@ -114,7 +114,7 @@ final class MesherGeometryGameTest {
 
 	private static GreedyMeshFace[] mesh(final Set<String> occupied) {
 		return GreedyMeshBuilder.buildMesh((x, y, z) ->
-			occupied.contains(x + "," + y + "," + z) ? BitFixtures.stone() : BlockInformation.AIR);
+				occupied.contains(x + "," + y + "," + z) ? BitFixtures.stone() : BlockInformation.AIR);
 	}
 
 	private static boolean near(final double a, final double b) {
@@ -123,8 +123,8 @@ final class MesherGeometryGameTest {
 
 	private static boolean unitCorner(final Vector3f corner) {
 		return (near(corner.x, 0.0d) || near(corner.x, BIT))
-			&& (near(corner.y, 0.0d) || near(corner.y, BIT))
-			&& (near(corner.z, 0.0d) || near(corner.z, BIT));
+				&& (near(corner.y, 0.0d) || near(corner.y, BIT))
+				&& (near(corner.z, 0.0d) || near(corner.z, BIT));
 	}
 
 	private static double area(final GreedyMeshFace face) {

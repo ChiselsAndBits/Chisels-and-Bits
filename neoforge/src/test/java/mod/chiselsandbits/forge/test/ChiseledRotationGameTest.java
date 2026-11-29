@@ -30,13 +30,8 @@ public final class ChiseledRotationGameTest {
 	static void rotateClockwise90(final GameTestHelper helper) {
 		final ChiseledBlockEntity entity = Levels.placeChiseled(helper, BLOCK_POS, lShape());
 
-		((ChiseledBlock) ModBlocks.CHISELED_BLOCK.get())
-				.rotate(
-						helper.getBlockState(BLOCK_POS),
-						helper.getLevel(),
-						helper.absolutePos(BLOCK_POS),
-						Rotation.CLOCKWISE_90
-		);
+		final ChiseledBlock block = (ChiseledBlock) ModBlocks.CHISELED_BLOCK.get();
+		block.rotate(helper.getBlockState(BLOCK_POS), helper.getLevel(), helper.absolutePos(BLOCK_POS), Rotation.CLOCKWISE_90);
 
 		Levels.assertBitsEqual(
 				helper,
@@ -51,13 +46,8 @@ public final class ChiseledRotationGameTest {
 	static void rotateCounterclockwise90(final GameTestHelper helper) {
 		final ChiseledBlockEntity entity = Levels.placeChiseled(helper, BLOCK_POS, lShape());
 
-		((ChiseledBlock) ModBlocks.CHISELED_BLOCK.get())
-				.rotate(
-						helper.getBlockState(BLOCK_POS),
-						helper.getLevel(),
-						helper.absolutePos(BLOCK_POS),
-						Rotation.COUNTERCLOCKWISE_90
-		);
+		final ChiseledBlock block = (ChiseledBlock) ModBlocks.CHISELED_BLOCK.get();
+		block.rotate(helper.getBlockState(BLOCK_POS), helper.getLevel(), helper.absolutePos(BLOCK_POS), Rotation.COUNTERCLOCKWISE_90);
 
 		Levels.assertBitsEqual(
 				helper,
@@ -72,13 +62,8 @@ public final class ChiseledRotationGameTest {
 	static void mirrorOverX(final GameTestHelper helper) {
 		final ChiseledBlockEntity entity = Levels.placeChiseled(helper, BLOCK_POS, lShape());
 
-		((ChiseledBlock) ModBlocks.CHISELED_BLOCK.get())
-				.mirror(
-						helper.getBlockState(BLOCK_POS),
-						helper.getLevel(),
-						helper.absolutePos(BLOCK_POS),
-						Mirror.FRONT_BACK
-		);
+		final ChiseledBlock block = (ChiseledBlock) ModBlocks.CHISELED_BLOCK.get();
+		block.mirror(helper.getBlockState(BLOCK_POS), helper.getLevel(), helper.absolutePos(BLOCK_POS), Mirror.FRONT_BACK);
 
 		Levels.assertBitsEqual(
 				helper,

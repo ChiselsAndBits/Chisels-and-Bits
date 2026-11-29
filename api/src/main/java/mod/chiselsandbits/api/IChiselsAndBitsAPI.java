@@ -350,9 +350,9 @@ public interface IChiselsAndBitsAPI {
 	 *
 	 * @return the requested value.
 	 */
-    IItemBasedHighlightRendererRegistry getItemBasedHighlightRendererRegistry();
+	IItemBasedHighlightRendererRegistry getItemBasedHighlightRendererRegistry();
 
-    /**
+	/**
 	 * Holds the API instance installed by the platform bootstrap.
 	 */
 	class Holder {

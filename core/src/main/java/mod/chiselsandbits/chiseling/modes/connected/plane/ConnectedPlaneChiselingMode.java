@@ -106,7 +106,7 @@ public class ConnectedPlaneChiselingMode extends AbstractCustomRegistryEntry imp
 						.forEach(state -> {
 							final BlockInformation currentState = state.getBlockInformation();
 
-							 context.tryDamageItemAndDoOrSetBrokenError(
+							context.tryDamageItemAndDoOrSetBrokenError(
 									() -> {
 										resultingBitCount.putIfAbsent(currentState, 0);
 										resultingBitCount.computeIfPresent(currentState, (s, currentCount) -> currentCount + 1);

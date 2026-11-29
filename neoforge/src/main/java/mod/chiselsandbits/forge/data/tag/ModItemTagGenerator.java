@@ -5,13 +5,12 @@ import java.util.concurrent.CompletableFuture;
 import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.registrars.ModItems;
 import mod.chiselsandbits.registrars.ModTags;
+import org.jspecify.annotations.NonNull;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.references.ItemIds;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Items;
-import org.jspecify.annotations.NonNull;
 
 @SuppressWarnings("unchecked")
 public class ModItemTagGenerator extends net.neoforged.neoforge.common.data.ItemTagsProvider {

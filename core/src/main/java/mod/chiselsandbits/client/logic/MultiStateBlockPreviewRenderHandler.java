@@ -7,7 +7,6 @@ import com.communi.suggestu.scena.core.client.event.ISubmitCustomGeometryEvent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mod.chiselsandbits.api.client.render.preview.placement.PlacementPreviewRenderMode;
 import mod.chiselsandbits.api.config.IClientConfiguration;
-import mod.chiselsandbits.api.item.multistate.IMultiStateItemStack;
 import mod.chiselsandbits.api.item.pattern.IPatternItem;
 import mod.chiselsandbits.api.item.wireframe.IWireframeProvidingItem;
 import mod.chiselsandbits.api.multistate.StateEntrySize;
@@ -15,23 +14,20 @@ import mod.chiselsandbits.api.placement.IPlacementPreviewProvidingItem;
 import mod.chiselsandbits.api.placement.PlacementResult;
 import mod.chiselsandbits.client.render.ChiseledBlockPreviewRenderer;
 import mod.chiselsandbits.utils.ItemStackUtils;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import org.joml.Vector4f;
-
-import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class MultiStateBlockPreviewRenderHandler {
-
 	public static void extractMultiStateBlockPreviewRenderState(LevelRenderState levelRenderState, ClientLevel clientLevel, Camera camera, DeltaTracker deltaTracker, IExtractLevelRenderStateEvent.IRenderStateStore store) {
 		final HitResult rayTraceResult = Minecraft.getInstance().hitResult;
 
@@ -50,6 +46,7 @@ public class MultiStateBlockPreviewRenderHandler {
 		if (!(heldStack.getItem() instanceof IWireframeProvidingItem wireframeItem)) {
 			return;
 		}
+
 		Vec3 targetedRenderPos = wireframeItem.getTargetedPosition(heldStack, playerEntity, blockRayTraceResult).add(ONE_THOUSANDS, ONE_THOUSANDS, ONE_THOUSANDS);
 		// Snap to bit grid
 		final float bitSize = StateEntrySize.current().getSizePerBit();
@@ -82,15 +79,15 @@ public class MultiStateBlockPreviewRenderHandler {
 				|| (heldStack.getItem() instanceof IPatternItem patternItem && patternItem.createItemStack(heldStack).toBlockStack().isEmpty());
 
 		ChiseledBlockPreviewRenderer.getInstance().extract(
-				camera,
-				store,
-				targetedRenderPos,
-				heldStack,
-				placementResult,
-				success,
-				failure,
-				ignoreDepth,
-				asWireframe
+						camera,
+						store,
+						targetedRenderPos,
+						heldStack,
+						placementResult,
+						success,
+						failure,
+						ignoreDepth,
+						asWireframe
 		);
 	}
 

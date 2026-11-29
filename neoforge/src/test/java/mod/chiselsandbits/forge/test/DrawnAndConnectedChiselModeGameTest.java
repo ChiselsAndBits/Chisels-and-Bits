@@ -47,10 +47,10 @@ public final class DrawnAndConnectedChiselModeGameTest {
 		runMode(
 				helper,
 				new DrawnLineChiselModeBuilder()
-						.setDisplayName(Component.literal("drawn line"))
-						.setMultiLineDisplayName(Component.literal("drawn line"))
-						.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_line"))
-						.createDrawnLineChiselMode(),
+				.setDisplayName(Component.literal("drawn line"))
+				.setMultiLineDisplayName(Component.literal("drawn line"))
+				.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_line"))
+				.createDrawnLineChiselMode(),
 				nearFullStone(),
 				top(8, 8),
 				top(12, 8),
@@ -68,11 +68,11 @@ public final class DrawnAndConnectedChiselModeGameTest {
 		runMode(
 				helper,
 				new DrawnWallChiselModeBuilder()
-						.setDisplayName(Component.literal("drawn wall"))
-						.setMultiLineDisplayName(Component.literal("drawn wall"))
-						.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_wall"))
-						.setWidth(3)
-						.createDrawnWallChiselMode(),
+				.setDisplayName(Component.literal("drawn wall"))
+				.setMultiLineDisplayName(Component.literal("drawn wall"))
+				.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_wall"))
+				.setWidth(3)
+				.createDrawnWallChiselMode(),
 				nearFullStone(),
 				south(8, 8),
 				south(12, 5),
@@ -88,11 +88,11 @@ public final class DrawnAndConnectedChiselModeGameTest {
 		runMode(
 				helper,
 				new DrawnWallChiselModeBuilder()
-						.setDisplayName(Component.literal("drawn wall up"))
-						.setMultiLineDisplayName(Component.literal("drawn wall up"))
-						.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_wall"))
-						.setWidth(3)
-						.createDrawnWallChiselMode(),
+				.setDisplayName(Component.literal("drawn wall up"))
+				.setMultiLineDisplayName(Component.literal("drawn wall up"))
+				.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_wall"))
+				.setWidth(3)
+				.createDrawnWallChiselMode(),
 				nearFullStone(),
 				south(12, 6),
 				south(8, 12),
@@ -104,10 +104,10 @@ public final class DrawnAndConnectedChiselModeGameTest {
 		runMode(
 				helper,
 				new DrawnCubeChiselModeBuilder()
-						.setDisplayName(Component.literal("drawn cube"))
-						.setMultiLineDisplayName(Component.literal("drawn cube"))
-						.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_cube"))
-						.createDrawnCubeChiselMode(),
+				.setDisplayName(Component.literal("drawn cube"))
+				.setMultiLineDisplayName(Component.literal("drawn cube"))
+				.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "drawn_cube"))
+				.createDrawnCubeChiselMode(),
 				nearFullStone(),
 				top(8, 8),
 				top(12, 12),
@@ -119,11 +119,11 @@ public final class DrawnAndConnectedChiselModeGameTest {
 		runMode(
 				helper,
 				new ConnectedPlaneChiselingModeBuilder()
-						.setDepth(2)
-						.setDisplayName(Component.literal("connected plane"))
-						.setMultiLineDisplayName(Component.literal("connected plane"))
-						.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "connected_plane"))
-						.createConnectedPlaneChiselingMode(),
+				.setDepth(2)
+				.setDisplayName(Component.literal("connected plane"))
+				.setMultiLineDisplayName(Component.literal("connected plane"))
+				.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "connected_plane"))
+				.createConnectedPlaneChiselingMode(),
 				verticalColumn(),
 				top(8, 8),
 				null,
@@ -135,11 +135,11 @@ public final class DrawnAndConnectedChiselModeGameTest {
 		runMode(
 				helper,
 				new ConnectedMaterialChiselingModeBuilder()
-						.setDepth(2)
-						.setDisplayName(Component.literal("connected material"))
-						.setMultiLineDisplayName(Component.literal("connected material"))
-						.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "connected_material"))
-						.createConnectedMaterialChiselingMode(),
+				.setDepth(2)
+				.setDisplayName(Component.literal("connected material"))
+				.setMultiLineDisplayName(Component.literal("connected material"))
+				.setIconName(Identifier.fromNamespaceAndPath("chiselsandbits", "connected_material"))
+				.createConnectedMaterialChiselingMode(),
 				verticalColumn(),
 				top(8, 8),
 				null,

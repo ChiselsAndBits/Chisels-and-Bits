@@ -52,7 +52,7 @@ class MesherCornerCaseTest {
 		final GreedyMeshFace[] faces = GreedyMeshBuilder.buildMesh(grid(shell3x3WithCenterCavity(), STONE));
 		final List<GreedyMeshFace> cavityFaces = Arrays.stream(faces)
 				.filter(face -> face.minVector().x() >= UNIT && face.minVector().y() >= UNIT && face.minVector().z() >= UNIT
-					&& face.maxVector().x() <= 2.0f * UNIT && face.maxVector().y() <= 2.0f * UNIT && face.maxVector().z() <= 2.0f * UNIT)
+						&& face.maxVector().x() <= 2.0f * UNIT && face.maxVector().y() <= 2.0f * UNIT && face.maxVector().z() <= 2.0f * UNIT)
 				.collect(Collectors.toList());
 
 		assertEquals(12, faces.length, "faces=" + describe(faces));
