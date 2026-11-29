@@ -6,7 +6,6 @@ import java.util.function.Supplier;
 import com.google.common.base.Suppliers;
 
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -39,7 +38,6 @@ public enum ModRenderTypes {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.CHISEL_PREVIEW_IN_BLOCKS.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
 					.sortOnUpload()
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_preview_inside_blocks", state);
 		}
@@ -50,7 +48,6 @@ public enum ModRenderTypes {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.CHISEL_PREVIEW_OUTSIDE_BLOCKS.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
 					.sortOnUpload()
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_preview_outside_blocks", state);
 		}
@@ -61,7 +58,6 @@ public enum ModRenderTypes {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.WIREFRAME.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
 					.sortOnUpload()
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_wireframe", state);
 		}
@@ -72,7 +68,6 @@ public enum ModRenderTypes {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.WIREFRAME_ALWAYS.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
 					.sortOnUpload()
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_wireframe_always", state);
 		}
@@ -84,7 +79,6 @@ public enum ModRenderTypes {
 					.withTexture("Sampler0", texture)
 					.useLightmap()
 					.useOverlay()
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.affectsCrumbling()
 					.sortOnUpload()
 					.createRenderSetup();
@@ -99,7 +93,6 @@ public enum ModRenderTypes {
 					.withTexture("Sampler0", texture)
 					.useLightmap()
 					.useOverlay()
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.affectsCrumbling()
 					.sortOnUpload()
 					.createRenderSetup();
@@ -111,7 +104,6 @@ public enum ModRenderTypes {
 
 		private static RenderType ghostBlockColored() {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.GHOST_BLOCK_COLORED.pipeline())
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.affectsCrumbling()
 					.sortOnUpload()
 					.createRenderSetup();
@@ -123,7 +115,6 @@ public enum ModRenderTypes {
 
 		private static RenderType ghostBlockColoredAlways() {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.GHOST_BLOCK_COLORED_ALWAYS.pipeline())
-					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.affectsCrumbling()
 					.sortOnUpload()
 					.createRenderSetup();

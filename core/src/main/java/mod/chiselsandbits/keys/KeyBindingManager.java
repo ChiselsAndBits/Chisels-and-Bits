@@ -21,7 +21,6 @@ import mod.chiselsandbits.keys.contexts.SpecificScreenOpenKeyConflictContext;
 import mod.chiselsandbits.network.packets.HeldToolModeChangedPacket;
 import mod.chiselsandbits.network.packets.RequestChangeTrackerOperationPacket;
 import mod.chiselsandbits.utils.ItemStackUtils;
-import org.lwjgl.glfw.GLFW;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -62,21 +61,21 @@ public class KeyBindingManager {
 		IKeyBindingManager.getInstance().register(openToolMenuKeybinding =
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.key.modded-tool.open",
 								HoldsWithToolItemInHandKeyConflictContext.getInstance(),
-								InputConstants.Type.KEYSYM,
-								GLFW.GLFW_KEY_R,
+								InputConstants.Type.KEYBOARD,
+								InputConstants.KEY_R,
 								toolCategory));
 
 		IKeyBindingManager.getInstance().register(cycleToolMenuLeftKeybinding =
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.key.modded-tool.cycle.left",
 								SpecificScreenOpenKeyConflictContext.RADIAL_TOOL_MENU,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.UNKNOWN.getValue(),
 								toolCategory));
 
 		IKeyBindingManager.getInstance().register(cycleToolMenuRightKeybinding =
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.key.modded-tool.cycle.right",
 								SpecificScreenOpenKeyConflictContext.RADIAL_TOOL_MENU,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.UNKNOWN.getValue(),
 								toolCategory));
 
@@ -84,7 +83,7 @@ public class KeyBindingManager {
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.key.measuring-tape.reset",
 								HoldsSpecificItemInHandKeyConflictContext.MEASURING_TAPE,
 								KeyModifier.CONTROL,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.KEY_R,
 								toolCategory));
 
@@ -92,7 +91,7 @@ public class KeyBindingManager {
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.key.undo",
 								HoldsSpecificItemInHandKeyConflictContext.CHANGE_TRACKING_ITEM,
 								KeyModifier.CONTROL,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.KEY_Z,
 								toolCategory));
 
@@ -100,21 +99,21 @@ public class KeyBindingManager {
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.key.redo",
 								HoldsSpecificItemInHandKeyConflictContext.CHANGE_TRACKING_ITEM,
 								KeyModifier.CONTROL,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.KEY_Y,
 								toolCategory));
 
 		IKeyBindingManager.getInstance().register(scopingKeyBinding =
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.key.zoom",
 								HoldsSpecificItemInHandKeyConflictContext.CHANGE_TRACKING_ITEM,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.KEY_Z,
 								toolCategory));
 
 		IKeyBindingManager.getInstance().register(resetCachesKeyBinding =
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.reset-caches",
 								IsPressingDebugKeyConflictContext.F3_DEBUG_KEY,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.KEY_C,
 								debuggingCategory));
 
@@ -122,7 +121,7 @@ public class KeyBindingManager {
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.remove-from-clipboard",
 								SpecificScreenOpenKeyConflictContext.CREATIVE_MENU,
 								KeyModifier.SHIFT,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.KEY_D,
 								creativeModeCategory));
 
@@ -130,7 +129,7 @@ public class KeyBindingManager {
 						IKeyBindingManager.getInstance().createNew("mod.chiselsandbits.keys.clear-clipboard",
 								SpecificScreenOpenKeyConflictContext.CREATIVE_MENU,
 								KeyModifier.CONTROL,
-								InputConstants.Type.KEYSYM,
+								InputConstants.Type.KEYBOARD,
 								InputConstants.KEY_D,
 								creativeModeCategory));
 
@@ -262,15 +261,7 @@ public class KeyBindingManager {
 			return false;
 		}
 
-		boolean isDown = switch (keybinding.key.getType()) {
-		case KEYSYM ->
-				InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), keybinding.key.getValue());
-		case MOUSE ->
-				GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), keybinding.key.getValue()) == GLFW.GLFW_PRESS;
-		default -> false;
-		};
-
-		return (isDown || keybinding.isDown()) && IKeyBindingManager.getInstance().isKeyConflictOfActive(keybinding)
+		return keybinding.isDown() && IKeyBindingManager.getInstance().isKeyConflictOfActive(keybinding)
 				&& IKeyBindingManager.getInstance().isKeyModifierActive(keybinding);
 	}
 

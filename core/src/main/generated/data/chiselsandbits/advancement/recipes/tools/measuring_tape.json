@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:measuring_tape"
+        "recipes": "chiselsandbits:measuring_tape"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

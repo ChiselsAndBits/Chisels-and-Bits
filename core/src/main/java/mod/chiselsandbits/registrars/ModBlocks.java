@@ -31,7 +31,7 @@ public final class ModBlocks {
 						.isValidSpawn((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false)
 						.isRedstoneConductor((p_test_1_, p_test_2_, p_test_3_) -> false)
 						.isSuffocating((p_test_1_, p_test_2_, p_test_3_) -> false)
-						.isViewBlocking((p_test_1_, p_test_2_, p_test_3_) -> false)));
+						.isViewBlocking((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false)));
 
 	public static final IRegistryObject<Block, ModificationTableBlock> MODIFICATION_TABLE =
 			BLOCK_REGISTRAR.register("modification_table", () -> new ModificationTableBlock(BlockBehaviour.Properties.of()
@@ -43,7 +43,7 @@ public final class ModBlocks {
 						.isValidSpawn((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false)
 						.isRedstoneConductor((p_test_1_, p_test_2_, p_test_3_) -> false)
 						.isSuffocating((p_test_1_, p_test_2_, p_test_3_) -> false)
-						.isViewBlocking((p_test_1_, p_test_2_, p_test_3_) -> false)));
+						.isViewBlocking((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false)));
 
 	public static final IRegistryObject<Block, ChiseledPrinterBlock> CHISELED_PRINTER = BLOCK_REGISTRAR.register(
 			"chiseled_printer",
@@ -56,7 +56,7 @@ public final class ModBlocks {
 					.isValidSpawn((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false)
 					.isRedstoneConductor((p_test_1_, p_test_2_, p_test_3_) -> false)
 					.isSuffocating((p_test_1_, p_test_2_, p_test_3_) -> false)
-					.isViewBlocking((p_test_1_, p_test_2_, p_test_3_) -> false))
+					.isViewBlocking((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false))
 	);
 
 	public static final IRegistryObject<Block, PatternScannerBlock> PATTERN_SCANNER = BLOCK_REGISTRAR.register(
@@ -70,7 +70,7 @@ public final class ModBlocks {
 					.isValidSpawn((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false)
 					.isRedstoneConductor((p_test_1_, p_test_2_, p_test_3_) -> false)
 					.isSuffocating((p_test_1_, p_test_2_, p_test_3_) -> false)
-					.isViewBlocking((p_test_1_, p_test_2_, p_test_3_) -> false))
+					.isViewBlocking((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false))
 	);
 
 	public static IRegistryObject<Block, ReflectionHelperBlock> REFLECTION_HELPER_BLOCK = BLOCK_REGISTRAR.register(

@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:chiseled_printer"
+        "recipes": "chiselsandbits:chiseled_printer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

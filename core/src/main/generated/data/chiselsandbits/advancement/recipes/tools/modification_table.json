@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:modification_table"
+        "recipes": "chiselsandbits:modification_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

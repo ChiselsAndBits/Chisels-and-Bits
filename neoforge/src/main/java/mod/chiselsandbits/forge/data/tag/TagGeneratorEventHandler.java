@@ -17,10 +17,9 @@ public class TagGeneratorEventHandler {
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
 		DataGenerator gen = event.getGenerator();
 		PackOutput packOutput = gen.getPackOutput();
-		CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+		CompletableFuture<HolderLookup.Provider> lookupProvider = event.getReloadableLookupProvider();
 
-		ModBlockTagGenerator modBlockTags = new ModBlockTagGenerator(packOutput, lookupProvider);
-		event.getGenerator().addProvider(true, modBlockTags);
-		event.getGenerator().addProvider(true, new ModItemTagGenerator(packOutput, lookupProvider));
+		event.addProvider(new ModBlockTagGenerator(packOutput, lookupProvider));
+		event.addProvider(new ModItemTagGenerator(packOutput, lookupProvider));
 	}
 }

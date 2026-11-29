@@ -22,6 +22,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -55,6 +56,16 @@ public class BitStorageBlock extends Block implements EntityBlock, IBitBagAccept
 	@Override
 	protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
 		builder.add(FACING);
+	}
+
+	@Override
+	public void setPlacedBy(
+			final Level level, final BlockPos pos, final BlockState state, @Nullable final LivingEntity player, final ItemStack stack) {
+		final BlockEntity blockEntity = level.getBlockEntity(pos);
+
+		if (blockEntity instanceof final BitStorageBlockEntity bitStorage) {
+			updateEntityFromStack(stack, bitStorage);
+		}
 	}
 
 	@Nullable

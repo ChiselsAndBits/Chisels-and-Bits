@@ -1,55 +1,29 @@
 package mod.chiselsandbits.forge.data.recipe;
 
-import java.util.Objects;
-import java.util.concurrent.CompletableFuture;
-
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 
-@SuppressWarnings("unused")
 public abstract class AbstractRecipeGenerator extends RecipeProvider {
+	protected final HolderGetter<Item> items;
 	private final ItemLike itemProvider;
 
-	public AbstractRecipeGenerator(HolderLookup.Provider registries, RecipeOutput output, ItemLike itemProvider) {
-		super(registries, output);
+	public AbstractRecipeGenerator(
+			final BootstrapContext<Recipe<?>> recipes,
+			final BootstrapContext<Advancement> advancements,
+			final ItemLike itemProvider
+	) {
+		super(recipes, advancements);
+		this.items = recipes.lookup(Registries.ITEM);
 		this.itemProvider = itemProvider;
 	}
 
 	public ItemLike getItemProvider() {
 		return itemProvider;
-	}
-
-	public interface GeneratorFactory<T extends AbstractRecipeGenerator> {
-		T build(HolderLookup.Provider registries, RecipeOutput output, ItemLike itemProvider);
-	}
-
-	public static final class Runner extends RecipeProvider.Runner {
-		private final ItemLike itemProvider;
-		private final GeneratorFactory<?> factory;
-
-		public Runner(
-				PackOutput output,
-				CompletableFuture<HolderLookup.Provider> lookupProvider,
-				final ItemLike itemProvider,
-				final GeneratorFactory<?> factory
-		) {
-			super(output, lookupProvider);
-			this.itemProvider = itemProvider;
-			this.factory = factory;
-		}
-
-		@Override
-		protected RecipeProvider createRecipeProvider(HolderLookup.Provider lookupProvider, RecipeOutput output) {
-			return this.factory.build(lookupProvider, output, itemProvider);
-		}
-
-		@Override
-		public String getName() {
-			return Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(itemProvider.asItem())) + " recipe generator";
-		}
 	}
 }

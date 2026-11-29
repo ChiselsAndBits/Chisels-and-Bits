@@ -108,7 +108,8 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 							x,
 							y,
 							DefaultTooltipPositioner.INSTANCE,
-							null);
+							null,
+							true);
 				}
 			}
 		}

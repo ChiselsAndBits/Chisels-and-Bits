@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:bit_storage"
+        "recipes": "chiselsandbits:bit_storage"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -20,6 +20,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -85,7 +86,7 @@ public class QuillItem extends Item implements IQuillItem {
 
 		if (isInteracting(stack)) {
 			ItemStack interactionTarget = getInteractionTarget(stack);
-			player.getInventory().placeItemBackInInventory(interactionTarget);
+			player.getInventory().placeItemBackInInventory(interactionTarget, Prediction.SERVER_ONLY);
 			stack.remove(ModDataComponentTypes.INTERACTION_TARGET.get());
 			return true;
 		}

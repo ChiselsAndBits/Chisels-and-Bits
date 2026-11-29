@@ -10,6 +10,7 @@ import mod.chiselsandbits.api.item.interactable.IInteractableItem;
 import mod.chiselsandbits.client.model.item.InteractableItemModel;
 import mod.chiselsandbits.client.time.TickHandler;
 import mod.chiselsandbits.client.util.ItemModelUtils;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.NonNull;
@@ -72,7 +73,7 @@ public record InteractionISTER(InteractableItemModel mainModel,
 				poseStack.translate(0.0F, .2f, 1.0F);
 				poseStack.scale(.75f, .75f, .75f);
 			} else {
-				poseStack.mulPose(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 40, 0), true));
+				poseStack.mulPose(new Matrix4f().rotation(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 40, 0), true)));
 			}
 
 			// Reverse bobbing
@@ -115,9 +116,9 @@ public record InteractionISTER(InteractableItemModel mainModel,
 
 			if (itemInUseCount > 0) {
 				poseStack.translate(modifier * .5f, 0, -.25f);
-				poseStack.mulPose(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 40, 0), true));
-				poseStack.mulPose(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 10, 0), true));
-				poseStack.mulPose(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 90, 0), true));
+				poseStack.mulPose(new Matrix4f().rotation(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 40, 0), true)));
+				poseStack.mulPose(new Matrix4f().rotation(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 10, 0), true)));
+				poseStack.mulPose(new Matrix4f().rotation(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * 90, 0), true)));
 			}
 		}
 
@@ -137,7 +138,7 @@ public record InteractionISTER(InteractableItemModel mainModel,
 			);
 		} else {
 			poseStack.pushPose();
-			poseStack.mulPose(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * -90, 0), true));
+			poseStack.mulPose(new Matrix4f().rotation(TransformationUtils.quatFromXYZ(new Vector3f(0, modifier * -90, 0), true)));
 
 			final ItemStack target = item.getInteractionTarget(stack);
 			ItemModelUtils.render(

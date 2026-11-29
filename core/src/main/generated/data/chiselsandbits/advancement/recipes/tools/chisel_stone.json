@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:chisel_stone"
+        "recipes": "chiselsandbits:chisel_stone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

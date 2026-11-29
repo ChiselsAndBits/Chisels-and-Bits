@@ -202,7 +202,7 @@ public class WorldWrappingMutator implements IWorldAreaMutator, IAreaAccessorWit
 					final Vec3i target = positionMutator.mutate(blockPos);
 					final Vec3 scaledTarget = Vec3.atLowerCornerOf(target).multiply(StateEntrySize.current().getSizePerBitScalingVector());
 
-					final BlockPos position = new BlockPos(blockPos);
+					final BlockPos position = blockPos.immutable();
 					final Vec3 inBlockOffset = scaledTarget.subtract(Vec3.atLowerCornerOf(position));
 
 					final Optional<IStateEntryInfo> targetCandidate = getInBlockTarget(position, inBlockOffset);

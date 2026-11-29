@@ -7,6 +7,8 @@
     "common.CreativeModeTabMixin"
   ],
   "client": [
+    "client.ItemStackRenderStateMixin",
+    "client.LayerRenderStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

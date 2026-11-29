@@ -1,5 +1,7 @@
 package mod.chiselsandbits.client.model.item;
 
+import java.util.ArrayList;
+
 import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.ints.IntList;
 import mod.chiselsandbits.api.blockinformation.BlockInformation;
@@ -17,6 +19,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -71,7 +74,7 @@ public record BitBlockItemModel(
 			}
 
 			itemstackrenderstate$layerrenderstate.setExtents(() -> BitBlockQuadCollectionBuilder.EXTENDS);
-			itemstackrenderstate$layerrenderstate.prepareQuadList().addAll(part.quads());
+			itemstackrenderstate$layerrenderstate.setQuads(ItemQuads.split(new ArrayList<>(part.quads())));
 		});
 	}
 

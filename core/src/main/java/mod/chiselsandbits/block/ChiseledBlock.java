@@ -38,6 +38,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -70,6 +71,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -97,7 +99,7 @@ public class ChiseledBlock extends Block implements IMultiStateBlock, SimpleWate
 		builder.add(PROPAGATES_SKYLIGHT, LIGHT_EMISSION_LEVEL, LIGHT_BLOCK_LEVEL);
 	}
 
-	private static boolean isViewBlocking(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+	private static boolean isViewBlocking(final BlockState blockState, final BlockGetter blockGetter, final BlockPos blockPos, final AABB box) {
 		return false;
 	}
 
@@ -288,8 +290,8 @@ public class ChiseledBlock extends Block implements IMultiStateBlock, SimpleWate
 
 	@Override
 	public void playerDestroy(
-			final Level worldIn,
-			final Player player,
+			final ServerLevel worldIn,
+			final ServerPlayer player,
 			final BlockPos pos,
 			final BlockState state,
 			@Nullable final BlockEntity te,

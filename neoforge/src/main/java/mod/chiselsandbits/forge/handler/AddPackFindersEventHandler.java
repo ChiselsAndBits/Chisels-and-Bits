@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import com.mojang.logging.LogUtils;
 import mod.chiselsandbits.ChiselsAndBits;
@@ -18,6 +19,7 @@ import org.slf4j.Logger;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackMetadataResources;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PathPackResources;
@@ -74,13 +76,13 @@ public class AddPackFindersEventHandler {
 
 	private record SinglePackResourceResourcesSupplier(PackResources packResources) implements Pack.ResourcesSupplier {
 		@Override
-		public PackResources openPrimary(PackLocationInfo location) {
+		public PackMetadataResources openMetadata(PackLocationInfo location) {
 			return packResources();
 		}
 
 		@Override
-		public PackResources openFull(PackLocationInfo location, Pack.Metadata metadata) {
-			return packResources();
+		public Stream<PackResources> openResources(PackLocationInfo location, Pack.Metadata metadata) {
+			return Stream.of(packResources());
 		}
 	}
 }

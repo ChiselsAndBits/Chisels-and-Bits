@@ -40,6 +40,6 @@ final class EmptyStructureTemplate {
 		tag.put("blocks", new ListTag());
 		tag.put("entities", new ListTag());
 
-		server.getStructureManager().getOrCreate(id).load(server.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
+		server.getStructureTemplateManager().getOrCreate(id).load(server.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
 	}
 }

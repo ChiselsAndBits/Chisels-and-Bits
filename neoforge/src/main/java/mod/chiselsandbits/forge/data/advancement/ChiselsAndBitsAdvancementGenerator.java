@@ -1,17 +1,12 @@
 package mod.chiselsandbits.forge.data.advancement;
 
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
-
 import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.registrars.ModBlocks;
 import mod.chiselsandbits.registrars.ModItems;
 import mod.chiselsandbits.registrars.ModTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-import org.jspecify.annotations.NonNull;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -19,32 +14,32 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.AdvancementSubProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
 @EventBusSubscriber(modid = Constants.MOD_ID)
-public class ChiselsAndBitsAdvancementGenerator extends AdvancementProvider {
+public class ChiselsAndBitsAdvancementGenerator {
 	@SubscribeEvent
-	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new ChiselsAndBitsAdvancementGenerator(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+	public static void dataGeneratorSetup(final GatherDataRegistryEntriesEvent event) {
+		event.gatherFor(Constants.MOD_ID).advancement(Provider::new);
 	}
 
-	public ChiselsAndBitsAdvancementGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> holderProvider) {
-		super(packOutput, holderProvider, List.of(new Provider()));
-	}
+	private static final class Provider extends AdvancementSubProvider {
+		private Provider(final BootstrapContext<Advancement> output) {
+			super(output);
+		}
 
-	private static final class Provider implements AdvancementSubProvider {
 		@Override
-		public void generate(HolderLookup.Provider provider, @NonNull Consumer<AdvancementHolder> consumer) {
-			HolderLookup<Item> itemRegistry = provider.lookupOrThrow(Registries.ITEM);
+		public void generate() {
+			final HolderGetter<Item> itemRegistry = this.output.lookup(Registries.ITEM);
+
 			AdvancementHolder root = Advancement.Builder.advancement()
-					.display(ModItems.ITEM_CHISEL_DIAMOND.get(),
+					.rootDisplay(ModItems.ITEM_CHISEL_DIAMOND.get(),
 							Component.translatable("mod.chiselsandbits.advancements.root.title"),
 							Component.translatable("mod.chiselsandbits.advancements.root.description"),
 							Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
@@ -56,27 +51,25 @@ public class ChiselsAndBitsAdvancementGenerator extends AdvancementProvider {
 							.of(itemRegistry, ModTags.Items.CHISEL)
 							.withCount(MinMaxBounds.Ints.ANY)
 							.build()))
-					.save(consumer, Constants.MOD_ID + ":chiselsandbits/root");
+					.save(this.output, Constants.MOD_ID + ":chiselsandbits/root");
 
 			AdvancementHolder findChiselables = Advancement.Builder.advancement()
 					.parent(root)
 					.display(ModItems.MAGNIFYING_GLASS.get(),
 							Component.translatable("mod.chiselsandbits.advancements.find-chiselables.title"),
 							Component.translatable("mod.chiselsandbits.advancements.find-chiselables.description"),
-							Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
 							AdvancementType.TASK,
 							true,
 							true,
 							true)
 					.addCriterion("magnifier_glass", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.MAGNIFYING_GLASS.get()))
-					.save(consumer, Constants.MOD_ID + ":chiselsandbits/find_chiselables");
+					.save(this.output, Constants.MOD_ID + ":chiselsandbits/find_chiselables");
 
 			AdvancementHolder collectBits = Advancement.Builder.advancement()
 					.parent(root)
 					.display(ModItems.ITEM_BIT_BAG.get(),
 							Component.translatable("mod.chiselsandbits.advancements.collect-bits.title"),
 							Component.translatable("mod.chiselsandbits.advancements.collect-bits.description"),
-							Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
 							AdvancementType.TASK,
 							true,
 							true,
@@ -85,20 +78,19 @@ public class ChiselsAndBitsAdvancementGenerator extends AdvancementProvider {
 							.of(itemRegistry, ModTags.Items.BIT_BAG)
 							.withCount(MinMaxBounds.Ints.ANY)
 							.build()))
-					.save(consumer, Constants.MOD_ID + ":chiselsandbits/collect_bits");
+					.save(this.output, Constants.MOD_ID + ":chiselsandbits/collect_bits");
 
 			AdvancementHolder makeTank = Advancement.Builder.advancement()
 					.parent(root)
-					.display(ModBlocks.BIT_STORAGE.get(),
+					.display(ModItems.ITEM_BIT_STORAGE.get(),
 							Component.translatable("mod.chiselsandbits.advancements.make-tank.title"),
 							Component.translatable("mod.chiselsandbits.advancements.make-tank.description"),
-							Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
 							AdvancementType.TASK,
 							true,
 							true,
 							true)
 					.addCriterion("bit_tank", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.BIT_STORAGE.get()))
-					.save(consumer, Constants.MOD_ID + ":chiselsandbits/make_tank");
+					.save(this.output, Constants.MOD_ID + ":chiselsandbits/make_tank");
 		}
 	}
 }

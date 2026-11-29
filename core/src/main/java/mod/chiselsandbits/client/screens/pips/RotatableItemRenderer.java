@@ -4,6 +4,7 @@ import javax.annotation.Nullable;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.jspecify.annotations.NonNull;
 
@@ -31,7 +32,7 @@ public class RotatableItemRenderer extends PictureInPictureRenderer<RotatableIte
 	@Override
 	protected void renderToTexture(@NonNull RenderState state, PoseStack poseStack, @NonNull SubmitNodeCollector submitNodeCollector) {
 		poseStack.scale(1, -1, -1);
-		poseStack.mulPose(state.rotation);
+		poseStack.mulPose(new Matrix4f().rotation(state.rotation));
 
 		Minecraft.getInstance().gameRenderer.lighting().setupFor(Lighting.Entry.ITEMS_FLAT);
 

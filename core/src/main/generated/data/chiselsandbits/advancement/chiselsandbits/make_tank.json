@@ -13,7 +13,6 @@
     }
   },
   "display": {
-    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
     "description": {
       "translate": "mod.chiselsandbits.advancements.make-tank.description"
     },

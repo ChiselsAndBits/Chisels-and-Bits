@@ -5,34 +5,24 @@ import mod.chiselsandbits.recipe.modificationtable.ModificationTableRecipe;
 import mod.chiselsandbits.registrars.ModModificationOperation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.Recipe;
 
 @EventBusSubscriber(modid = Constants.MOD_ID)
 public class ModificationOperationRecipeProvider extends RecipeProvider {
-	protected ModificationOperationRecipeProvider(final HolderLookup.Provider registries, final RecipeOutput output) {
-		super(registries, output);
+	protected ModificationOperationRecipeProvider(final BootstrapContext<Recipe<?>> recipes, final BootstrapContext<Advancement> advancements) {
+		super(recipes, advancements);
 	}
 
 	@SubscribeEvent
-	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true,
-						new Runner(event.getGenerator().getPackOutput(), event.getLookupProvider()) {
-							@Override
-							protected RecipeProvider createRecipeProvider(final HolderLookup.Provider registries, final RecipeOutput output) {
-								return new ModificationOperationRecipeProvider(registries, output);
-							}
-
-							@Override
-							public String getName() {
-								return "Modification table recipes";
-							}
-						});
+	public static void dataGeneratorSetup(final GatherDataRegistryEntriesEvent event) {
+		event.gatherFor(Constants.MOD_ID).recipe(ModificationOperationRecipeProvider::new);
 	}
 
 	@Override

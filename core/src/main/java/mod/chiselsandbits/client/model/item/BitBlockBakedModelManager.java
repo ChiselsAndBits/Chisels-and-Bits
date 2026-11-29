@@ -11,6 +11,8 @@ import com.google.common.cache.CacheBuilder;
 import mod.chiselsandbits.api.blockinformation.BlockInformation;
 import mod.chiselsandbits.api.item.bit.IBitItem;
 import mod.chiselsandbits.api.variant.state.IStateVariantManager;
+import mod.chiselsandbits.client.access.ItemStackRenderStateAccess;
+import mod.chiselsandbits.client.access.LayerRenderStateAccess;
 import mod.chiselsandbits.client.model.builder.BitBlockModelInformationBuilder;
 import mod.chiselsandbits.client.model.information.BitBlockModelInformation;
 import mod.chiselsandbits.client.model.parts.BitBlockModelPart;
@@ -133,10 +135,10 @@ public class BitBlockBakedModelManager {
 					final ItemStackRenderState renderState = ItemModelUtils.update(lookupStack, model, ItemDisplayContext.GUI, null, null, 42);
 					final List<BitBlockModelPart> parts = new ArrayList<>();
 
-					for (final ItemStackRenderState.LayerRenderState layer : renderState.layers) {
+					for (final ItemStackRenderState.LayerRenderState layer : ((ItemStackRenderStateAccess) renderState).getLayers()) {
 						parts.add(
 								new BitBlockModelPart(
-										layer.prepareQuadList(),
+										((LayerRenderStateAccess) layer).getQuads().all(),
 										layer.tintLayers()
 								)
 						);

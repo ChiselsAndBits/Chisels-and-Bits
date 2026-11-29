@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:crafting_dye",
-  "dye": "#minecraft:dyes",
-  "group": "dyed_bit_bag",
-  "result": {
-    "id": "chiselsandbits:bit_bag"
-  },
-  "target": "chiselsandbits:bit_bag"
-}

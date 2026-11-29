@@ -5,10 +5,8 @@ import java.util.function.Supplier;
 import com.communi.suggestu.scena.core.client.key.IKeyConflictContext;
 import com.mojang.blaze3d.platform.InputConstants;
 
-import net.minecraft.client.Minecraft;
-
 public enum IsPressingDebugKeyConflictContext implements IKeyConflictContext {
-	F3_DEBUG_KEY(() -> InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), 292));
+	F3_DEBUG_KEY(() -> InputConstants.isKeyDown(InputConstants.KEY_F3));
 
 	private final Supplier<Boolean> isKeyPressed;
 

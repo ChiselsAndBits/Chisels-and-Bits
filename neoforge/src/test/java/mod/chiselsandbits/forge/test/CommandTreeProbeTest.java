@@ -33,7 +33,7 @@ final class CommandTreeProbeTest {
 	private static final List<String> SUBCOMMANDS = List.of("clear", "fill", "give", "load", "profiling", "redo", "save", "stats", "undo");
 
 	private static CommandBuildContext context() {
-		return Commands.createValidationContext(VanillaRegistries.createLookup());
+		return Commands.createValidationContext(VanillaRegistries.createWorldLookup());
 	}
 
 	private static CommandDispatcher<CommandSourceStack> registeredDispatcher() {

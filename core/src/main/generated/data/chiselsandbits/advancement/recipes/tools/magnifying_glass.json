@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:magnifying_glass"
+        "recipes": "chiselsandbits:magnifying_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

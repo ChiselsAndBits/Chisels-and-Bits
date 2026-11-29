@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:quill"
+        "recipes": "chiselsandbits:quill"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

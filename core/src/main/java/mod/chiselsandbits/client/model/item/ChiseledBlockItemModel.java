@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -73,7 +74,7 @@ public record ChiseledBlockItemModel(
 			itemstackrenderstate$layerrenderstate.setExtents(part.extendsCalculator());
 			itemstackrenderstate$layerrenderstate.setUsesBlockLight(this.usesBlockLight());
 			itemstackrenderstate$layerrenderstate.setItemTransform(this.transforms().getTransform(displayContext));
-			itemstackrenderstate$layerrenderstate.prepareQuadList().addAll(part.quads().getAll());
+			itemstackrenderstate$layerrenderstate.setQuads(ItemQuads.split(part.quads().getAll()));
 		}
 	}
 

@@ -9,6 +9,8 @@ import java.util.function.Supplier;
 import javax.annotation.Nullable;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import mod.chiselsandbits.client.access.ItemStackRenderStateAccess;
+import mod.chiselsandbits.client.access.LayerRenderStateAccess;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -132,8 +134,8 @@ public class ItemModelUtils {
 		final ItemStackRenderState renderState = update(stack, model, context, level, owner, seed);
 		final QuadCollection.Builder result = new QuadCollection.Builder();
 
-		for (final ItemStackRenderState.LayerRenderState layer : renderState.layers) {
-			layer.prepareQuadList()
+		for (final ItemStackRenderState.LayerRenderState layer : ((ItemStackRenderStateAccess) renderState).getLayers()) {
+			((LayerRenderStateAccess) layer).getQuads().all()
 					.forEach(result::addUnculledFace);
 		}
 

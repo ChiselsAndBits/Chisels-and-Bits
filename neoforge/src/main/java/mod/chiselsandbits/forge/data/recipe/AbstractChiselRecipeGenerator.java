@@ -1,12 +1,12 @@
 package mod.chiselsandbits.forge.data.recipe;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 
 public abstract class AbstractChiselRecipeGenerator extends AbstractRecipeGenerator {
@@ -14,17 +14,19 @@ public abstract class AbstractChiselRecipeGenerator extends AbstractRecipeGenera
 	private final TagKey<Item> ingredientTag;
 
 	public AbstractChiselRecipeGenerator(
-			final HolderLookup.Provider registries, final RecipeOutput output, final ItemLike itemProvider,
+			final BootstrapContext<Recipe<?>> recipes,
+			final BootstrapContext<Advancement> advancements,
+			final ItemLike itemProvider,
 			final TagKey<Item> rodTag,
 			final TagKey<Item> ingredientTag) {
-		super(registries, output, itemProvider);
+		super(recipes, advancements, itemProvider);
 		this.rodTag = rodTag;
 		this.ingredientTag = ingredientTag;
 	}
 
 	@Override
 	protected void buildRecipes() {
-		ShapedRecipeBuilder.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.TOOLS, getItemProvider())
+		ShapedRecipeBuilder.shaped(this.items, RecipeCategory.TOOLS, getItemProvider())
 				.pattern(" t")
 				.pattern("s ")
 				.define('s', rodTag)

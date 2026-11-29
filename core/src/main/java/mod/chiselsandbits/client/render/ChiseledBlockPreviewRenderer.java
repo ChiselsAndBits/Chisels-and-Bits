@@ -306,6 +306,11 @@ public class ChiseledBlockPreviewRenderer {
 		}
 
 		@Override
+		public @NonNull VertexConsumer setUv3(final float u, final float v) {
+			return delegate.setUv3(u, v);
+		}
+
+		@Override
 		public @NonNull VertexConsumer setNormal(final float normalX, final float normalY, final float normalZ) {
 			return delegate.setNormal(normalX, normalY, normalZ);
 		}

@@ -20,8 +20,10 @@ public class BakedQuadUtils {
 						input.materialInfo().sprite(),
 						input.materialInfo().layer(),
 						input.materialInfo().itemRenderType(),
+						input.materialInfo().itemGlintRenderType(),
+						input.materialInfo().itemGlintSpecialRenderType(),
 						tintIndex,
-						input.materialInfo().shade(),
+						input.materialInfo().shadeDirectionOverride(),
 						input.materialInfo().lightEmission()
 				)
 		);

@@ -8,6 +8,8 @@
     "common.CreativeModeTabMixin"
   ],
   "client": [
+    "client.ItemStackRenderStateMixin",
+    "client.LayerRenderStateMixin"
   ],
   "server": [],
   "injectors": {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:unseal"
+        "recipes": "chiselsandbits:unseal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

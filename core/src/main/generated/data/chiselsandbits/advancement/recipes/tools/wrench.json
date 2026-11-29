@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chiselsandbits:wrench"
+        "recipes": "chiselsandbits:wrench"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

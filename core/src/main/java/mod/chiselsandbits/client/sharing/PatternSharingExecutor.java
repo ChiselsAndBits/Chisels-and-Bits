@@ -27,6 +27,8 @@ import mod.chiselsandbits.api.config.IClientConfiguration;
 import mod.chiselsandbits.api.item.multistate.IMultiStateItemStack;
 import mod.chiselsandbits.api.multistate.snapshot.IMultiStateSnapshot;
 import mod.chiselsandbits.api.util.LocalStrings;
+import mod.chiselsandbits.client.access.ItemStackRenderStateAccess;
+import mod.chiselsandbits.client.access.LayerRenderStateAccess;
 import mod.chiselsandbits.client.util.BakedQuadUtils;
 import mod.chiselsandbits.utils.CompressionUtils;
 import mod.chiselsandbits.utils.FileUtils;
@@ -174,8 +176,8 @@ public final class PatternSharingExecutor {
 				0
 		);
 
-		final List<QuadData> quads = Arrays.stream(state.layers)
-				.map(ItemStackRenderState.LayerRenderState::prepareQuadList)
+		final List<QuadData> quads = Arrays.stream(((ItemStackRenderStateAccess) state).getLayers())
+				.map(layer -> ((LayerRenderStateAccess) layer).getQuads().all())
 				.flatMap(List::stream)
 				.map(QuadData::new)
 				.toList();
@@ -280,9 +282,9 @@ public final class PatternSharingExecutor {
 
 	private record Model(List<QuadData> quads) { }
 
-	private record QuadData(VertexData[] vertices, int tintIndex, Direction direction, boolean shade) {
+	private record QuadData(VertexData[] vertices, int tintIndex, Direction direction) {
 		private QuadData(BakedQuad quad) {
-			this(BakedQuadUtils.getVertexData(quad), quad.materialInfo().tintIndex(), quad.direction(), quad.materialInfo().shade());
+			this(BakedQuadUtils.getVertexData(quad), quad.materialInfo().tintIndex(), quad.direction());
 		}
 	}
 }

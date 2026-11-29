@@ -110,7 +110,7 @@ public class FaceManager {
 				material,
 				computeFluidTransparency(material),
 				model.tintSource() == null ? -1 : model.tintSource().color(fluid.defaultFluidState().createLegacyBlock()),
-				false,
+				null,
 				0
 		);
 
