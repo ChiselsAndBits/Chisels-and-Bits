@@ -140,17 +140,21 @@ public class ChiseledPrinterBlock extends Block implements EntityBlock
         };
     }
 
-    public @NotNull InteractionResult use(@NotNull BlockState state, Level worldIn, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit)
-    {
-        if (worldIn.isClientSide)
-        {
-            return InteractionResult.SUCCESS;
-        }
-        else
-        {
-            player.openMenu((MenuProvider) worldIn.getBlockEntity(pos));
+    @Override
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult result) {
+        if (level.isClientSide()) {
+            return InteractionResult.PASS;
+        } else {
+            player.openMenu(state.getMenuProvider(level, pos));
             return InteractionResult.CONSUME;
         }
+    }
+
+    @Nullable
+    @Override
+    public MenuProvider getMenuProvider(@NotNull BlockState state, @NotNull Level worldIn, @NotNull BlockPos pos)
+    {
+        return worldIn.getBlockEntity(pos) instanceof MenuProvider provider ? provider : null;
     }
 
     @Override
