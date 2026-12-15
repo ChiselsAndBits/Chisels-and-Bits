@@ -1,11 +1,14 @@
 package mod.chiselsandbits.api.util;
 
+import java.util.Optional;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
+import mod.chiselsandbits.api.serialization.CBCodecs;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.block.Block;
@@ -16,6 +19,15 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class BlockStateSerializationUtils {
 	private static final Gson GSON = new Gson();
+
+	/**
+	 * Writes the current Minecraft format and also reads the pre-26.3 Name/Properties format.
+	 */
+	public static final Codec<BlockState> CODEC = CBCodecs.withFallback(
+			BlockState.CODEC,
+			Codec.PASSTHROUGH.comapFlatMap(BlockStateSerializationUtils::decodeOldState, state -> {
+				throw new IllegalStateException("Cannot write an old block state");
+			}));
 
 	/**
 	 * A {@link com.mojang.serialization.Codec} that parses {@link BlockState} values from their serialized form; serialization is unsupported and always throws.
@@ -30,6 +42,21 @@ public class BlockStateSerializationUtils {
 		throw new IllegalStateException("Can not instantiate an instance of: BlockStateSerializationUtils.This is a utility class");
 	}
 
+	private static <T> DataResult<BlockState> decodeOldState(final Dynamic<T> input) {
+		return input.get("Name").result()
+				.map(name -> {
+					Dynamic<T> converted = input.set("id", name);
+					final Optional<Dynamic<T>> properties = input.get("Properties").result();
+
+					if (properties.isPresent()) {
+						converted = converted.set("properties", properties.get());
+					}
+
+					return BlockState.CODEC.parse(converted);
+				})
+				.orElseGet(() -> DataResult.error(() -> "Missing old block state Name"));
+	}
+
 	/**
 	 * Parses a BlockState from its serialized JSON string representation.
 	 *
@@ -38,7 +65,7 @@ public class BlockStateSerializationUtils {
 	 */
 	public static DataResult<BlockState> deserialize(final String string) {
 		final Dynamic<JsonElement> parsingInput = new Dynamic<>(JsonOps.INSTANCE, GSON.fromJson(string, JsonElement.class));
-		return BlockState.CODEC.parse(parsingInput);
+		return CODEC.parse(parsingInput);
 	}
 
 	/**

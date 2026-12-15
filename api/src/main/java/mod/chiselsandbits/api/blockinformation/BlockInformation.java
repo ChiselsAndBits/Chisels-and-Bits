@@ -46,12 +46,12 @@ public record BlockInformation(
 	).apply(instance, BlockInformation::new));
 
 	public static final Codec<BlockInformation> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			BlockState.CODEC.fieldOf(NbtConstants.STATE).forGetter(BlockInformation::blockState),
+			BlockStateSerializationUtils.CODEC.fieldOf(NbtConstants.STATE).forGetter(BlockInformation::blockState),
 			IStateVariant.CODEC.optionalFieldOf(NbtConstants.VARIANT).forGetter(BlockInformation::variant)
 	).apply(instance, BlockInformation::new));
 
 	public static final MapCodec<BlockInformation> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			BlockState.CODEC.fieldOf(NbtConstants.STATE).forGetter(BlockInformation::blockState),
+			BlockStateSerializationUtils.CODEC.fieldOf(NbtConstants.STATE).forGetter(BlockInformation::blockState),
 			IStateVariant.CODEC.optionalFieldOf(NbtConstants.VARIANT).forGetter(BlockInformation::variant)
 	).apply(instance, BlockInformation::new));
 
