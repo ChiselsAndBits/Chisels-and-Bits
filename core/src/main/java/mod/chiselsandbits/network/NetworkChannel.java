@@ -129,17 +129,12 @@ public class NetworkChannel {
 	}
 
 	/**
-	 * Sends to everyone in given chunk.
+	 * Sends to everyone tracking the given chunk.
 	 *
 	 * @param msg message to send
 	 * @param chunk target chunk to look at
 	 */
 	public void sendToTrackingChunk(final ModPacket msg, final LevelChunk chunk) {
-		IScenaPlatform.getInstance().getCurrentServer().getPlayerList().getPlayers()
-				.forEach(player -> {
-					if (player.chunkPosition().equals(chunk.getPos())) {
-						sendToPlayer(msg, player);
-					}
-				});
+		rawChannel.sendToTrackingChunk(msg, chunk);
 	}
 }

@@ -126,15 +126,16 @@ public final class ModEventHandler {
 		IGameEvents.getInstance().getServerPostTickEvent().register(minecraftServer -> ServerTickHandler.onPostServerTick());
 
 		IGameEvents.getInstance().getChunkSentEvent().register((serverPlayer, levelChunk, serverLevel) -> {
+			// Only the recipient needs the initial state; other tracking players already have the chunk.
 			IBlockEntityPositionManager.getInstance().getPositions(ChiseledBlockEntity.class, serverLevel, levelChunk.getPos())
 					.stream()
 					.map(serverLevel::getBlockEntity)
 					.filter(ChiseledBlockEntity.class::isInstance)
 					.map(ChiseledBlockEntity.class::cast)
 					.forEach(chiseledBlockEntity -> {
-						ChiselsAndBits.getInstance().getNetworkChannel().sendToTrackingChunk(
+						ChiselsAndBits.getInstance().getNetworkChannel().sendToPlayer(
 										new UpdateBlockEntityPacket(chiseledBlockEntity),
-										serverLevel.getChunkAt(chiseledBlockEntity.getBlockPos())
+										serverPlayer
 						);
 					});
 		});
