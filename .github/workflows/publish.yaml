@@ -4,10 +4,18 @@ on:
   push:
     branches:
       - 'version/*'
+    paths-ignore:
+      - '.github/workflows/publish.yaml'
   workflow_dispatch:
+    inputs:
+      export_only:
+        description: 'Export assets without publishing a release'
+        type: boolean
+        default: false
 
 jobs:
   publish:
+    if: ${{ !inputs.export_only }}
     runs-on: ubuntu-latest
     name: "Publish"
     steps:
@@ -103,7 +111,7 @@ jobs:
     name: "Export textures and metadata to assets"
     needs:
       - publish
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: ${{ !cancelled() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (needs.publish.result == 'success' || inputs.export_only) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout sources
@@ -144,18 +152,33 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Install software OpenGL rendering
-        run: sudo apt-get install xvfb libgl1-mesa-dri
+        run: sudo apt-get install -y xvfb libgl1-mesa-dri mesa-utils
 
       - name: Download and extract JAR artifacts from publish job
+        if: ${{ needs.publish.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: subproject-jars
           path: ChiselsAndBits
 
       - name: Run texture export
+        timeout-minutes: 20
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           cd ChiselsAndBits
-          xvfb-run ./gradlew :neoforge:runExportTextures
+          xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX' bash -c 'glxinfo -B && exec ./gradlew :neoforge:runExportTextures'
+
+      - name: Upload texture export diagnostics
+        if: ${{ failure() || cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: texture-export-diagnostics
+          path: |
+            ChiselsAndBits/neoforge/runs/exporters/texture/logs/
+            ChiselsAndBits/neoforge/runs/exporters/texture/crash-reports/
+            ChiselsAndBits/neoforge/runs/exporters/texture/hs_err_pid*.log
+          if-no-files-found: warn
 
       - name: Run metadata export
         run: |
