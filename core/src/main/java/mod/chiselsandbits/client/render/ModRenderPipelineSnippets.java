@@ -54,6 +54,7 @@ public enum ModRenderPipelineSnippets {
 		return RenderPipeline.builder(base())
 				.withVertexShader("core/rendertype_lines")
 				.withFragmentShader("core/rendertype_lines")
+				.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
 				.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH)
 				.withPrimitiveTopology(PrimitiveTopology.LINES)
 				.withCull(false)

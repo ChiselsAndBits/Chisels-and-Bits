@@ -5,6 +5,7 @@ import java.util.Map;
 import com.google.common.collect.Maps;
 import mod.chiselsandbits.api.client.highlight.IItemBasedHighlightRenderer;
 import mod.chiselsandbits.api.client.highlight.IItemBasedHighlightRendererRegistry;
+import mod.chiselsandbits.api.item.chisel.IChiselingItem;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.world.entity.player.Player;
@@ -19,6 +20,7 @@ public final class ItemBasedHighlightRendererRegistry implements IItemBasedHighl
 	}
 
 	private final Map<Item, IItemBasedHighlightRenderer> itemBasedHighlightRenderers = Maps.newConcurrentMap();
+	private final IItemBasedHighlightRenderer chiselingRenderer = new ChiselingModeHighlightRenderer();
 
 	private ItemBasedHighlightRendererRegistry() { }
 
@@ -29,7 +31,8 @@ public final class ItemBasedHighlightRendererRegistry implements IItemBasedHighl
 
 	@Nullable
 	public IItemBasedHighlightRenderer get(Item item) {
-		return itemBasedHighlightRenderers.get(item);
+		final IItemBasedHighlightRenderer registered = itemBasedHighlightRenderers.get(item);
+		return registered != null ? registered : item instanceof IChiselingItem ? chiselingRenderer : null;
 	}
 
 	public static ItemStack getItemWithCustomHighlightsFromHandsFor(@Nullable final Player playerEntity) {

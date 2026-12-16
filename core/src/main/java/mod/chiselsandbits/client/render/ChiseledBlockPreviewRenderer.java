@@ -39,10 +39,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ChiseledBlockPreviewRenderer {
@@ -79,20 +81,25 @@ public class ChiseledBlockPreviewRenderer {
 	public void extract(Camera camera,
 			IExtractLevelRenderStateEvent.IRenderStateStore store,
 			Vec3 targetedRenderPos,
+			Player player,
+			BlockHitResult blockHitResult,
+			IWireframeProvidingItem wireframeItem,
 			ItemStack renderStack,
 			PlacementResult placementResult,
 			PlacementPreviewRenderMode success,
 			PlacementPreviewRenderMode failure,
 			boolean ignoreDepth,
 			boolean asWireframe) {
+		if (blockHitResult == null || blockHitResult.getType() == HitResult.Type.MISS) {
+			return;
+		}
+
 		final PlacementPreviewRenderMode previewRenderMode = placementResult.isSuccess() ? success : failure;
 		final RenderMode renderMode = asWireframe
 				? RenderMode.WIREFRAME
 				: previewRenderMode.isColoredGhost() ? RenderMode.COLORED_GHOST : RenderMode.MODELLED_GHOST;
 
-		final VoxelShape wireframeShape = renderStack.getItem() instanceof IWireframeProvidingItem wireframeItem
-				? wireframeItem.getWireFrame(renderStack, Minecraft.getInstance().player, null)
-				: Shapes.empty();
+		final VoxelShape wireframeShape = wireframeItem.getWireFrame(renderStack, player, blockHitResult);
 
 		final RenderState renderState = new RenderState(
 				new Vec3(targetedRenderPos.x() - camera.position().x() - 0.000125,
