@@ -54,6 +54,7 @@ public final class ModCreativeTabs {
 				output.accept(new ItemStack(ModItems.ITEM_BIT_STORAGE.get()));
 				output.accept(new ItemStack(ModItems.ITEM_MODIFICATION_TABLE.get()));
 				output.accept(new ItemStack(ModItems.MEASURING_TAPE.get()));
+				output.accept(new ItemStack(ModItems.WRENCH.get()));
 				output.accept(new ItemStack(ModItems.SINGLE_USE_PATTERN_ITEM.get()));
 				output.accept(new ItemStack(ModItems.MULTI_USE_PATTERN_ITEM.get()));
 				output.accept(new ItemStack(ModItems.QUILL.get()));
