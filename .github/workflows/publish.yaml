@@ -152,7 +152,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Install software OpenGL rendering
-        run: sudo apt-get install -y xvfb libgl1-mesa-dri mesa-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri mesa-utils
 
       - name: Download and extract JAR artifacts from publish job
         if: ${{ needs.publish.result == 'success' }}
