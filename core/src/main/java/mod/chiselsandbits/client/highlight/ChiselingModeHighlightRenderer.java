@@ -44,6 +44,7 @@ public class ChiselingModeHighlightRenderer implements IItemBasedHighlightRender
 	private IChiselingContext createChiselingContextFor(
 			Player playerEntity,
 			ItemStack itemStack,
+			ChiselingOperation operation,
 			IChiselingAction action
 	) {
 		if (itemStack.isEmpty() || !(itemStack.getItem() instanceof IChiselingItem chiselingItem)) {
@@ -53,9 +54,9 @@ public class ChiselingModeHighlightRenderer implements IItemBasedHighlightRender
 		final IChiselMode chiselMode = chiselingItem.getMode(itemStack);
 
 		final Optional<IChiselingContext> potentiallyExistingContext =
-				IChiselingManager.getInstance().get(playerEntity, chiselMode, ChiselingOperation.CHISELING);
+				IChiselingManager.getInstance().get(playerEntity, chiselMode, operation);
 
-		if (potentiallyExistingContext.isPresent()) {
+		if (potentiallyExistingContext.isPresent() && potentiallyExistingContext.get().getMode() == chiselMode) {
 			final IChiselingContext context = potentiallyExistingContext.get();
 
 			if (context.getMutator().isPresent()) {
@@ -70,34 +71,30 @@ public class ChiselingModeHighlightRenderer implements IItemBasedHighlightRender
 
 		final Optional<IChiselingContext> localCachedContext = ILocalChiselingContextCache
 				.getInstance()
-				.get(ChiselingOperation.CHISELING);
+				.get(operation);
 
-		if (localCachedContext.isPresent()
-				&& localCachedContext.get().getMode().isStillValid(playerEntity, localCachedContext.get(), ChiselingOperation.CHISELING)) {
+		if (localCachedContext.isPresent()) {
 			final IChiselingContext context = localCachedContext.get();
 
-			if (context.getMode() == chiselMode) {
-				if (context.getMutator().isPresent()) {
-					return context;
-				}
+			if (context.getMode() == chiselMode && context.getMode().isStillValid(playerEntity, context, operation)) {
+				return context;
 			}
 
-			return context;
+			ILocalChiselingContextCache.getInstance().clear(operation);
 		}
 
 		final IChiselingContext context = IChiselingManager.getInstance().create(
 				playerEntity,
 				chiselMode,
-				ChiselingOperation.CHISELING,
+				operation,
 				true,
 				itemStack);
 
-		//We try a left click render primary.
 		action.applyAction(chiselMode, playerEntity, context);
 
 		//Store it in the local cache.
-		if (!context.isComplete()) {
-			ILocalChiselingContextCache.getInstance().set(ChiselingOperation.CHISELING, context);
+		if (!context.isComplete() && context.getMutator().isPresent()) {
+			ILocalChiselingContextCache.getInstance().set(operation, context);
 		}
 
 		return context;
@@ -108,14 +105,16 @@ public class ChiselingModeHighlightRenderer implements IItemBasedHighlightRender
 		final IChiselingContext context = createChiselingContextFor(
 				playerEntity,
 				itemStack,
+				ChiselingOperation.CHISELING,
 				IChiselMode::onLeftClickBy
 		);
 
-		if (context == null) {
+		if (context == null || context.getMutator().isEmpty()) {
 			if (itemStack.getItem() instanceof IBitItem) {
 				final IChiselingContext rightClickContext = createChiselingContextFor(
 						playerEntity,
 						itemStack,
+						ChiselingOperation.PLACING,
 						IChiselMode::onRightClickBy
 				);
 
@@ -145,10 +144,11 @@ public class ChiselingModeHighlightRenderer implements IItemBasedHighlightRender
 			final IChiselingContext chiselingContext = createChiselingContextFor(
 					Minecraft.getInstance().player,
 					heldChiselingItemStack,
+					ChiselingOperation.CHISELING,
 					IChiselMode::onLeftClickBy
 			);
 
-			if (chiselingContext != null) {
+			if (chiselingContext != null && chiselingContext.getMutator().isPresent() && chiselingContext.getError().isEmpty()) {
 				final Object state = renderer.extractState(
 						chiselingContext,
 						levelRenderState,
@@ -165,10 +165,11 @@ public class ChiselingModeHighlightRenderer implements IItemBasedHighlightRender
 			final IChiselingContext chiselingContext = createChiselingContextFor(
 					Minecraft.getInstance().player,
 					heldChiselingItemStack,
+					ChiselingOperation.PLACING,
 					IChiselMode::onRightClickBy
 			);
 
-			if (chiselingContext != null) {
+			if (chiselingContext != null && chiselingContext.getMutator().isPresent() && chiselingContext.getError().isEmpty()) {
 				final Object state = renderer.extractState(
 						chiselingContext,
 						levelRenderState,

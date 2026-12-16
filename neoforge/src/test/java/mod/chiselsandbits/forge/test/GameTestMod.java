@@ -62,6 +62,7 @@ public final class GameTestMod {
 	public GameTestMod(final IEventBus modBus) {
 		FUNCTIONS.register(modBus);
 		registerFunction("bit_in_world_round_trip", () -> BitInWorldGameTest::bitRoundTrip);
+		registerFunction("creative_tab_wrench", () -> CreativeTabGameTest::wrenchAppearsInMainTabAndSearch);
 		registerFunction("single_block_mutator", () -> WorldMutatorGameTest::writingBitsThroughTheSingleBlockMutator);
 		registerFunction("wrapping_mutator", () -> WorldMutatorGameTest::wrappingMutatorAddressedBitsAcrossBlockBoundaries);
 		registerFunction("bit_inventory_insert_grows_stack", () -> BitInventoryGameTest::insertingIntoAnExistingStackGrowsItToItsMaxStack);
@@ -127,6 +128,7 @@ public final class GameTestMod {
 		);
 
 		registerConfigurableScene(event, environment, "bit_in_world_round_trip");
+		registerConfigurableScene(event, environment, "creative_tab_wrench");
 		registerConfigurableScene(event, environment, "single_block_mutator");
 		registerConfigurableScene(event, environment, "wrapping_mutator");
 		registerConfigurableScene(event, environment, "bit_inventory_insert_grows_stack");

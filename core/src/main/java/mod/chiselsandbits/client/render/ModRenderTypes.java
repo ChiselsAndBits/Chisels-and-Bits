@@ -38,7 +38,6 @@ public enum ModRenderTypes {
 		private static RenderType chiselPreviewInsideBlocks() {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.CHISEL_PREVIEW_IN_BLOCKS.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-					.sortOnUpload()
 					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_preview_inside_blocks", state);
@@ -49,7 +48,6 @@ public enum ModRenderTypes {
 		private static RenderType chiselPreviewOutsideBlocks() {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.CHISEL_PREVIEW_OUTSIDE_BLOCKS.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-					.sortOnUpload()
 					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_preview_outside_blocks", state);
@@ -60,7 +58,6 @@ public enum ModRenderTypes {
 		private static RenderType wireframe() {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.WIREFRAME.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-					.sortOnUpload()
 					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_wireframe", state);
@@ -71,7 +68,6 @@ public enum ModRenderTypes {
 		private static RenderType wireframeAlways() {
 			RenderSetup state = RenderSetup.builder(ModRenderPipelines.WIREFRAME_ALWAYS.pipeline())
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-					.sortOnUpload()
 					.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 					.createRenderSetup();
 			return RenderType.create("c_and_b_wireframe_always", state);
