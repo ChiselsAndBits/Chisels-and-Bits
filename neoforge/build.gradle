@@ -123,8 +123,6 @@ if ((opc.hasPropertySet("curseApiKey") || opc.hasPropertySet("CURSEAPIKEY"))) {
 
         mainArtifact.changelog = rootProject.file('build/changelog.md')
         mainArtifact.changelogType = 'markdown'
-
-        dependsOn rootProject.tasks.createChangelog
     }
 }
 

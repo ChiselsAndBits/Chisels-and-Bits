@@ -1,20 +1,48 @@
 import org.apache.tools.ant.filters.ReplaceTokens
 
-plugins {
-    id "net.neoforged.gradle.common"
+buildscript {
+    repositories {
+        maven {
+            name 'NeoGradle Releases'
+            url 'https://maven.neoforged.net/releases'
+        }
+    }
+    dependencies {
+        // NeoGradle 7.1.x reads the java toolchain at plugin-apply time, so the plugin
+        // cannot live in the plugins block (applied before any configuration below);
+        // it goes on the buildscript classpath here and is applied imperatively once
+        // the root toolchain is set.
+        classpath 'net.neoforged.gradle:common:7.1.+'
+    }
 }
 
-apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/git.gradle'
-apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/util.gradle'
+plugins {
+    id "java"
+}
+
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(project.javaVersion))
+apply plugin: "net.neoforged.gradle.common"
+
+// Vendored from ldtteam/OperaPublicaCreator (main, as of 7d9410e). Upstream's
+// git.gradle calls Grgit.open(currentDir: ...), which the grgit 3.3 it pins
+// against does not provide, so it cannot run unmodified; the call is fixed
+// locally (Grgit.open walks up from the given dir to find the repo).
+apply from: 'gradle/opc/git.gradle'
+apply from: 'gradle/opc/util.gradle'
 
 project.group = "mod.chiselsandbits"
-project.version = opc.buildVersionNumberWithOffset(
+// Same versioning mechanism as version/1.20.1: CI passes the release version
+// (Minecraft major.minor + commit count since the minecraftVersion line last
+// changed) as VERSION; without it, fall back to the OPC computation.
+project.version =
+        !System.getenv().containsKey("VERSION") ?
+        opc.buildVersionNumberWithOffset(
         (System.getenv().containsKey("Version") ? System.getenv("Version") : project.localVersion),
         project.minecraftVersion,
         opc.getProperty("sourceVersionName"),
         opc.getIntProperty("sourceVersionElementIndex"),
         opc.getIntProperty("mcVersionElementIndex")
-)
+) : System.getenv("VERSION")
 
 //Configure extension utility methods on all subprojects.
 subprojects { Project subProject ->
@@ -183,10 +211,13 @@ subprojects { subProject ->
         configure.plugin("maven-publish")
     }
 
-    subProject.apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/git.gradle'
-    subProject.apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/util.gradle'
+    subProject.apply from: rootProject.file('gradle/opc/git.gradle')
+    subProject.apply from: rootProject.file('gradle/opc/util.gradle')
 
-    subProject.archivesBaseName = "${rootProject.name}-${subProject.name}"
+    // Gradle 9 removed Project.archivesBaseName; the jar task carries it now.
+    subProject.tasks.named("jar") { Jar task ->
+        task.archiveBaseName.set("${rootProject.name}-${subProject.name}")
+    }
 
     subProject.repositories.mavenLocal()
     subProject.repositories.mavenCentral()
@@ -271,33 +302,3 @@ subprojects { subProject ->
     }
 }
 
-task("createChangelog") {
-    group = 'publishing'
-
-    doLast {
-        def teamCityURL = "https://buildsystem.ldtteam.com/"
-        project.rootProject.file("build/changelog.md").parentFile.mkdirs()
-        def file = new FileOutputStream(project.rootProject.file("build/changelog.md"))
-        def out = new BufferedOutputStream(file)
-        def changesXML = new XmlSlurper().parse(teamCityURL + "guestAuth/app/rest/changes?locator=build:(id:" + teamcity["teamcity.build.id"] + ")")
-
-        def changes = changesXML.change
-        out << "# ${project.name} Changelog \n"
-        out << "## Version: _" + version + "_ \n"
-
-        out << "### Changes: \n"
-        if (changes.size() > 0) {
-            for (int i = 0; i < changes.size(); i++) {
-                def changeDetailsURL = teamCityURL + "guestAuth/app/rest/changes/id:" + changes[i].@id.text()
-                def changeDetailsXml = new XmlSlurper().parse(changeDetailsURL)
-                def changeComment = changeDetailsXml.comment.text().trim()
-
-                out << "* " + changeComment + "\n"
-            }
-        } else {
-            out << "_No Changes detected!_"
-        }
-
-        out.close()
-    }
-}
