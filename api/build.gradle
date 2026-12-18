@@ -1,8 +1,5 @@
 plugins {
     id ("net.neoforged.gradle.vanilla")
-    // loom's cross-project mod source sets apply this companion to the owning
-    // project imperatively; pre-applying it here keeps that apply a no-op.
-    id ("net.fabricmc.fabric-loom-companion")
 }
 
 project.minecraft.accessTransformers.file project(":common").file("accesstransformer.cfg")

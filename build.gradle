@@ -8,10 +8,13 @@ buildscript {
         }
     }
     dependencies {
-        // NeoGradle 7.1.x reads the java toolchain at plugin-apply time, so the plugin
+        // NeoGradle reads the java toolchain at plugin-apply time, so the plugin
         // cannot live in the plugins block (applied before any configuration below);
         // it goes on the buildscript classpath here and is applied imperatively once
         // the root toolchain is set.
+        // Toolchain is 21, so NeoGradle 7.1.x's Java 21-compiled NeoForm tools
+        // (at-cli, jst-cli) run fine. Pinned to the 7.1 line, the same one
+        // version/1.21.1 builds with.
         classpath 'net.neoforged.gradle:common:7.1.+'
     }
 }
@@ -44,8 +47,20 @@ project.version =
         opc.getIntProperty("mcVersionElementIndex")
 ) : System.getenv("VERSION")
 
+// CI (build.yaml) and local validation run the root :assemble; the root
+// project has no sources of its own, so wire it to aggregate the modules.
+tasks.named("assemble") {
+    project.subprojects.each { sub -> dependsOn(sub.tasks.named("assemble")) }
+}
+
 //Configure extension utility methods on all subprojects.
 subprojects { Project subProject ->
+    // MC 1.20.4 runs on Java 17 while the toolchain stays 21 for the build
+    // tooling; --release pins both bytecode level and API surface to 17.
+    subProject.tasks.withType(JavaCompile).configureEach {
+        options.release.set(17)
+    }
+
     subProject.ext.disableCompiling = {
         subProject.tasks.build.enabled = false
         subProject.tasks.jar.enabled = false
@@ -99,10 +114,20 @@ subprojects { Project subProject ->
                     }}
 
 
-            def remapCommonJarTask = subProject.tasks.register("remap${coreProject.name.capitalize()}Jar", subProject.ext.remapTaskClass) {
-                input = coreProject.tasks.jar.archiveFile
-                archiveClassifier = "${coreProject.name}-fabric"
+            // Loom >= 1.8 wires the project's include jars into every RemapJarTask
+            // and refuses to nest them into a jar that lacks fabric.mod.json at
+            // remap time. The companion remap therefore consumes a prepared jar
+            // carrying the generated mod json up front; the plain core/api jar
+            // stays clean for publishing.
+            def preparedRemapInput = subProject.tasks.register("prepare${coreProject.name.capitalize()}RemapJar", org.gradle.api.tasks.bundling.Zip.class) {
+                from(zipTree(coreProject.tasks.jar.archiveFile))
                 from(fmjFile)
+                archiveBaseName.set("${rootProject.name}-${coreProject.name}-remap-input")
+            }
+
+            def remapCommonJarTask = subProject.tasks.register("remap${coreProject.name.capitalize()}Jar", subProject.ext.remapTaskClass) {
+                inputFile.set(preparedRemapInput.get().archiveFile)
+                archiveClassifier = "${coreProject.name}-fabric"
             }
 
             subProject.remapJar {

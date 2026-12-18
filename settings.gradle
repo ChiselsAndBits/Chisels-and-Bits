@@ -10,13 +10,18 @@ pluginManagement.repositories.maven { url = 'https://maven.fabricmc.net/' }
 pluginManagement.repositories.gradlePluginPortal()
 pluginManagement.repositories.mavenCentral()
 
+// Toolchain is 21, so NeoGradle 7.1.x's Java 21 NeoForm tools (at-cli / jst)
+// run fine; pinned to the 7.1 line, the same one version/1.21.1 builds with.
 var neogradleVersion = "7.1.+"
 
 pluginManagement.resolutionStrategy.setDefaultPluginVersion(DefaultPluginId.of("net.neoforged.gradle.common"), neogradleVersion)
 pluginManagement.resolutionStrategy.setDefaultPluginVersion(DefaultPluginId.of("net.neoforged.gradle.userdev"), neogradleVersion)
 pluginManagement.resolutionStrategy.setDefaultPluginVersion(DefaultPluginId.of("net.neoforged.gradle.vanilla"), neogradleVersion)
-pluginManagement.resolutionStrategy.setDefaultPluginVersion(DefaultPluginId.of("fabric-loom"), "1.16.3")
-pluginManagement.resolutionStrategy.setDefaultPluginVersion(DefaultPluginId.of("net.fabricmc.fabric-loom-companion"), "1.16.3")
+// 1.9.2 applies on Gradle 8.13. Its jar-in-jar guard requires mod json in the
+// remap target; the companion remaps consume a prepared jar that merges the
+// core jar with the generated mod json (see build.gradle), so the nesting
+// this mod's api/core jars rely on passes. MC 1.20.4 is supported.
+pluginManagement.resolutionStrategy.setDefaultPluginVersion(DefaultPluginId.of("fabric-loom"), "1.9.2")
 pluginManagement.resolutionStrategy.setDefaultPluginVersion(DefaultPluginId.of("net.darkhax.curseforgegradle"), "1.1.17")
 
 rootProject.name = "chisels-and-bits"
