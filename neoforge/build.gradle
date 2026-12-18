@@ -102,16 +102,23 @@ tasks.jarJar.archiveClassifier.set("")
 tasks.jar.archiveClassifier.set("slim")
 tasks.assemble.dependsOn tasks.jarJar
 
-if ((opc.hasPropertySet("curseApiKey") || opc.hasPropertySet("CURSEAPIKEY"))) {
+// CurseForge upload enabled by the curseApiKey gradle property, the
+// CURSEAPIKEY property, or the CURSE_API_KEY env var (what CI passes).
+// publish pulls it in so one publish run also ships the mod jar.
+def curseApiKey = opc.hasPropertySet("curseApiKey") ? opc.getProperty("curseApiKey") :
+        (opc.hasPropertySet("CURSEAPIKEY") ? opc.getProperty("CURSEAPIKEY") :
+                (System.getenv().containsKey("CURSE_API_KEY") ? System.getenv("CURSE_API_KEY") : null))
+if (curseApiKey != null) {
     task curseforge(type: net.darkhax.curseforgegradle.TaskPublishCurseForge) {
-        apiToken = opc.hasPropertySet("curseApiKey") ? opc.getProperty("curseApiKey") : opc.getProperty("CURSEAPIKEY")
+        apiToken = curseApiKey
 
         def mainArtifact = upload("231095", tasks.jarJar)
         opc.getStringListProperty("additionalMinecraftVersions").each { v ->
             mainArtifact.addGameVersion(v)
         }
 
-        mainArtifact.releaseType = opc.hasPropertySet("curseReleaseType") ? opc.getProperty("curseReleaseType") : opc.getProperty("CURSERELEASETYPE")
+        mainArtifact.releaseType = opc.hasPropertySet("curseReleaseType") ? opc.getProperty("curseReleaseType") :
+                (opc.hasPropertySet("CURSERELEASETYPE") ? opc.getProperty("curseReleaseType") : "release")
         if (opc.isFeatureEnabled('reformatedCurseFiles')) {
             def mainArtifactName = rootProject.name
             if (opc.isFeatureEnabled('customCurseFileName')) {
@@ -123,6 +130,10 @@ if ((opc.hasPropertySet("curseApiKey") || opc.hasPropertySet("CURSEAPIKEY"))) {
 
         mainArtifact.changelog = rootProject.file('build/changelog.md')
         mainArtifact.changelogType = 'markdown'
+    }
+    def publishTask = tasks.findByName("publish")
+    if (publishTask != null) {
+        publishTask.dependsOn("curseforge")
     }
 }
 
