@@ -116,6 +116,12 @@ if (curseApiKey != null) {
         opc.getStringListProperty("additionalMinecraftVersions").each { v ->
             mainArtifact.addGameVersion(v)
         }
+        // CurseForge's current API requires the environment group: every
+        // upload must pick at least one of client/server. Ship the mod's
+        // Minecraft version plus both environments, as the tableau branches do.
+        mainArtifact.addGameVersion(project.minecraftVersion)
+        mainArtifact.addGameVersion("client")
+        mainArtifact.addGameVersion("server")
 
         mainArtifact.releaseType = opc.hasPropertySet("curseReleaseType") ? opc.getProperty("curseReleaseType") :
                 (opc.hasPropertySet("CURSERELEASETYPE") ? opc.getProperty("curseReleaseType") : "release")
