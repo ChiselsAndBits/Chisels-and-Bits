@@ -318,7 +318,7 @@ subprojects { subProject ->
                                 username System.getenv().get("LDTTeamJfrogUsername")
                                 password System.getenv().get("LDTTeamJfrogPassword")
                             }
-                            url 'https://ldtteam.jfrog.io/ldtteam/mods-maven'
+                            url 'https://ldtteam.jfrog.io/ldtteam/chisels-and-bits-chisels-and-bits'
                         }
                     }
                 }
