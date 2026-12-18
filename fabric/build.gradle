@@ -86,7 +86,9 @@ if (curseApiKey != null) {
         // Loader chip version detection would have contributed, plus the
         // Java level from its own property (curseJavaVersion).
         mainArtifact.addGameVersion("Fabric")
-        mainArtifact.addGameVersion("Java" + project.curseJavaVersion)
+        // CurseForge slug format is "Java <level>" with a space, as the
+        // 1.20.1 branch's OPC curse config writes it.
+        mainArtifact.addGameVersion("Java " + project.curseJavaVersion)
 
         mainArtifact.releaseType = opc.hasPropertySet("curseReleaseType") ? opc.getProperty("curseReleaseType") :
                 (opc.hasPropertySet("CURSERELEASETYPE") ? opc.getProperty("curseReleaseType") : "release")
