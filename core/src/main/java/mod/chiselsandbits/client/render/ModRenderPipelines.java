@@ -3,9 +3,9 @@ package mod.chiselsandbits.client.render;
 import java.util.function.Supplier;
 
 import com.google.common.base.Suppliers;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import mod.chiselsandbits.api.util.constants.Constants;
 
 import net.minecraft.client.renderer.BindGroupLayouts;

@@ -63,7 +63,7 @@ public class MachineBlocksRecipeGenerator extends AbstractRecipeGenerator {
 						ModBlocks.BIT_STORAGE.get(),
 						"igi; glg; ici",
 						ImmutableMap.of(
-								'g', Tags.Items.GLASS_BLOCKS,
+								'g', ModTags.Items.GLASS_BLOCKS,
 								'l', ItemTags.LOGS,
 								'i', Tags.Items.INGOTS_IRON,
 								'c', ModTags.Items.CHISEL

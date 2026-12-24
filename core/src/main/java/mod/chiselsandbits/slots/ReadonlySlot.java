@@ -10,8 +10,9 @@ public class ReadonlySlot extends Slot {
 			final Container inventoryIn,
 			final int index,
 			final int xPosition,
-			final int yPosition) {
-		super(inventoryIn, index, xPosition, yPosition);
+			final int yPosition,
+			final Slot.Section section) {
+		super(inventoryIn, index, xPosition, yPosition, section);
 	}
 
 	@Override

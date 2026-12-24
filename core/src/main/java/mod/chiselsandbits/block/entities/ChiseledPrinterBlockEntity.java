@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -110,7 +110,7 @@ public class ChiseledPrinterBlockEntity extends BlockEntity implements MenuProvi
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider loader) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider loader) {
 		return saveWithFullMetadata(loader);
 	}
 

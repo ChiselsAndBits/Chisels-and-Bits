@@ -4,6 +4,7 @@ import java.util.function.BiFunction;
 
 import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.registrars.ModItems;
+import mod.chiselsandbits.registrars.ModTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
@@ -38,7 +39,7 @@ public class ChiselRecipeGenerator extends AbstractChiselRecipeGenerator {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataRegistryEntriesEvent event) {
 		event.gatherFor(Constants.MOD_ID)
-				.recipe(withRodFor(ModItems.ITEM_CHISEL_STONE.get(), Tags.Items.RODS_WOODEN, Tags.Items.STONES))
+				.recipe(withRodFor(ModItems.ITEM_CHISEL_STONE.get(), Tags.Items.RODS_WOODEN, ModTags.Items.STONES))
 				.recipe(withRodFor(ModItems.ITEM_CHISEL_COPPER.get(), Tags.Items.RODS_WOODEN, Tags.Items.INGOTS_COPPER))
 				.recipe(withRodFor(ModItems.ITEM_CHISEL_IRON.get(), Tags.Items.RODS_WOODEN, Tags.Items.INGOTS_IRON))
 				.recipe(withRodFor(ModItems.ITEM_CHISEL_GOLD.get(), Tags.Items.RODS_WOODEN, Tags.Items.INGOTS_GOLD))

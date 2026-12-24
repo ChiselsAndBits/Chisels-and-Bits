@@ -2,7 +2,6 @@ package mod.chiselsandbits.forge.data.tag;
 
 import java.util.concurrent.CompletableFuture;
 
-import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.registrars.ModBlocks;
 import mod.chiselsandbits.registrars.ModTags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -14,7 +13,7 @@ import net.minecraft.tags.BlockTags;
 
 public class ModBlockTagGenerator extends BlockTagsProvider {
 	public ModBlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Constants.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

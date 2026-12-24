@@ -29,6 +29,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -124,7 +125,7 @@ public class BitBlockBakedModelManager {
 					);
 
 					if (workingState.blockState().getBlock() instanceof LiquidBlock) {
-						lookupStack = new ItemStack(workingState.blockState().getFluidState().getType().getBucket());
+						lookupStack = new ItemStack(finalLevel.registryAccess().lookupOrThrow(Registries.ITEM).getValueOrThrow(workingState.blockState().getFluidState().getType().getBucket()));
 						isBlock = false;
 					}
 

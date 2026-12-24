@@ -91,7 +91,7 @@ public final class ModCreativeTabs {
 								final Fluid fluid = liquidBlock.fluid;
 
 								if (fluid instanceof FlowingFluid flowingFluid) {
-									blockState = flowingFluid.getSource().defaultFluidState().createLegacyBlock();
+									blockState = flowingFluid.getSource().createLegacyBlock();
 								}
 							}
 

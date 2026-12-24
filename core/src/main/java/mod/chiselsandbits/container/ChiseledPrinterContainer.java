@@ -47,7 +47,8 @@ public class ChiseledPrinterContainer extends AbstractContainerMenu {
 						patternHandler,
 						0,
 						50,
-						47
+						47,
+						Slot.Section.INPUT
 				) {
 					@Override
 					public boolean mayPlace(final ItemStack stack) {
@@ -60,7 +61,8 @@ public class ChiseledPrinterContainer extends AbstractContainerMenu {
 						toolHandler,
 						0,
 						81,
-						21
+						21,
+						Slot.Section.SECOND_INPUT
 				) {
 					@Override
 					public boolean mayPlace(final ItemStack stack) {
@@ -73,7 +75,8 @@ public class ChiseledPrinterContainer extends AbstractContainerMenu {
 						resultHandler,
 						0,
 						116,
-						47
+						47,
+						Slot.Section.RESULT
 				) {
 					@Override
 					public boolean mayPlace(final ItemStack stack) {
@@ -87,14 +90,15 @@ public class ChiseledPrinterContainer extends AbstractContainerMenu {
 						playerInventory,
 						columnIndex + rowIndex * PLAYER_INVENTORY_COLUMNS + PLAYER_INVENTORY_COLUMNS,
 						PLAYER_INVENTORY_X_OFFSET + columnIndex * SLOT_SIZE,
-						PLAYER_INVENTORY_Y_OFFSET + rowIndex * SLOT_SIZE
+						PLAYER_INVENTORY_Y_OFFSET + rowIndex * SLOT_SIZE,
+						Slot.Section.INVENTORY
 				)
 				);
 			}
 		}
 
 		for (int toolbarIndex = 0; toolbarIndex < PLAYER_INVENTORY_COLUMNS; ++toolbarIndex) {
-			this.addSlot(new Slot(playerInventory, toolbarIndex, PLAYER_INVENTORY_X_OFFSET + toolbarIndex * SLOT_SIZE, PLAYER_TOOLBAR_Y_OFFSET));
+			this.addSlot(new Slot(playerInventory, toolbarIndex, PLAYER_INVENTORY_X_OFFSET + toolbarIndex * SLOT_SIZE, PLAYER_TOOLBAR_Y_OFFSET, Slot.Section.HOTBAR));
 		}
 
 		this.addDataSlots(this.stationData);

@@ -38,6 +38,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -59,15 +60,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.redstone.Orientation;
@@ -392,18 +393,18 @@ public class ChiseledBlock extends Block implements IMultiStateBlock, SimpleWate
 	}
 
 	@Override
-	public boolean canPlaceLiquid(final LivingEntity player, final BlockGetter worldIn, final BlockPos pos, final BlockState state, final Fluid fluidIn) {
+	public boolean canPlaceLiquid(final LivingEntity player, final BlockGetter worldIn, final BlockPos pos, final BlockState state, final FluidState fluidStateIn) {
 		return IEligibilityManager.getInstance()
-				.canBeChiseled(new BlockInformation(fluidIn.defaultFluidState().createLegacyBlock(), IStateVariantManager.getInstance().getStateVariant(fluidIn.defaultFluidState())))
+				.canBeChiseled(new BlockInformation(fluidStateIn.createLegacyBlock(), IStateVariantManager.getInstance().getStateVariant(fluidStateIn)))
 
 				&& worldIn.getBlockEntity(pos) instanceof IMultiStateBlockEntity multiStateBlockEntity && multiStateBlockEntity.isCanBeFlooded();
 	}
 
 	@Override
 	public boolean placeLiquid(final LevelAccessor worldIn, final BlockPos pos, final BlockState state, final FluidState fluidStateIn) {
-		final Fluid still = fluidStateIn.getType() instanceof FlowingFluid ? ((FlowingFluid) fluidStateIn.getType()).getSource() : fluidStateIn.getType();
+		final FluidState still = fluidStateIn.getType() instanceof FlowingFluid flowing ? flowing.getSource() : fluidStateIn.getType().defaultFluidState();
 
-		if (Fluids.EMPTY.isSame(still)) {
+		if (still.getType() == Fluids.EMPTY) {
 			return false;
 		}
 
@@ -413,7 +414,7 @@ public class ChiseledBlock extends Block implements IMultiStateBlock, SimpleWate
 						entity.mutableStream().forEach(
 										stateEntry -> {
 											if (stateEntry.getBlockInformation().isAir()) {
-												final BlockState blockState = still.defaultFluidState().createLegacyBlock();
+												final BlockState blockState = still.createLegacyBlock();
 												final Optional<IStateVariant> additionalStateInfo = IStateVariantManager.getInstance()
 														.getStateVariant(
 																fluidStateIn
@@ -507,7 +508,7 @@ public class ChiseledBlock extends Block implements IMultiStateBlock, SimpleWate
 	}
 
 	@Override
-	public SoundType getSoundType(final BlockState state, final LevelReader levelReader, final BlockPos pos, @Nullable final Entity entity) {
+	public BlockSoundSet getSoundType(final BlockState state, final LevelReader levelReader, final BlockPos pos, @Nullable final Entity entity) {
 		return getBlockEntity(levelReader, pos)
 				.map(blockEntity -> blockEntity.getStatistics().getPrimaryState())
 				.map(blockState -> ILevelBasedPropertyAccessor.getInstance().getSoundType(
@@ -520,7 +521,7 @@ public class ChiseledBlock extends Block implements IMultiStateBlock, SimpleWate
 						pos,
 						entity
 				))
-				.orElse(SoundType.STONE);
+				.orElseGet(() -> levelReader.registryAccess().lookupOrThrow(Registries.BLOCK_SOUND_SET).getValueOrThrow(BlockSoundSets.STONE));
 	}
 
 	@Override

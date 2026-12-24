@@ -24,6 +24,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -48,7 +49,7 @@ public class BitBagItem extends Item implements IBitInventoryItem {
 	}
 
 	public static ItemStack dyeBag(final ItemStack itemStack, final DyeColor color) {
-		itemStack.set(DataComponents.DYED_COLOR, new DyedItemColor(color.getTextureDiffuseColor()));
+		itemStack.set(DataComponents.DYED_COLOR, new DyedItemColor(CommonColors.TEXTURE_TINT_COLORS.pick(color)));
 		return itemStack;
 	}
 
@@ -59,7 +60,7 @@ public class BitBagItem extends Item implements IBitInventoryItem {
 
 		if (parent instanceof MutableComponent mutableComponent && color != null) {
 			for (final DyeColor value : DyeColor.values()) {
-				if (value.getTextureDiffuseColor() == color.rgb()) {
+				if ((CommonColors.TEXTURE_TINT_COLORS.pick(value) & 0xFFFFFF) == (color.rgb() & 0xFFFFFF)) {
 					return mutableComponent.copy().append(" - ").append(Component.translatable("chiselsandbits.color." + value.getName()));
 				}
 			}

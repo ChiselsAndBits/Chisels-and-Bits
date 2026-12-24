@@ -18,6 +18,8 @@ public final class ModTags {
 		public static TagKey<Item> BIT_BAG = tag("bit_bag");
 
 		public static TagKey<Item> FORGE_PAPER = common("paper");
+		public static TagKey<Item> STONES = common("stones");
+		public static TagKey<Item> GLASS_BLOCKS = common("glass_blocks");
 
 		private static void init() { }
 

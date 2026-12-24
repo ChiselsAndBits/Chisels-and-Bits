@@ -4,8 +4,6 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -34,9 +32,12 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
@@ -64,11 +65,11 @@ public class CommandManager {
 	public void register(final CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext pContext) {
 		dispatcher.register(
 				Commands.literal("candb")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("fill")
 						.then(Commands.argument("start", Vec3Argument.vec3(false))
 								.then(Commands.argument("end", Vec3Argument.vec3(false))
-										.then(Commands.argument("state", BlockStateArgument.block(pContext))
+										.then(Commands.argument("state", BlockStateArgument.block())
 												.executes(this::runFillCommand)
 										)
 										.then(Commands.literal("random")
@@ -93,8 +94,8 @@ public class CommandManager {
 				)
 				.then(Commands.literal("give")
 						.then(Commands.argument("target", EntityArgument.player())
-								.then(Commands.argument("state", BlockStateArgument.block(pContext))
-										.then(Commands.argument("count", IntegerArgumentType.integer(0, 64 * 64))
+								.then(Commands.argument("state", BlockStateArgument.block())
+										.then(Commands.argument("count", IntegerArgument.integer(0, 64 * 64))
 												.executes(this::runGiveCommand)
 										)
 										.executes(this::runGiveCommand)
@@ -121,13 +122,13 @@ public class CommandManager {
 				)
 				.then(Commands.literal("save")
 						.then(Commands.argument("target", BlockPosArgument.blockPos())
-								.then(Commands.argument("name", StringArgumentType.string())
+								.then(Commands.argument("name", StringArgument.greedyString())
 										.executes(this::savePatternOf)
 								)
 						)
 				)
 				.then(Commands.literal("load")
-						.then(Commands.argument("name", StringArgumentType.string())
+						.then(Commands.argument("name", StringArgument.greedyString())
 								.executes(this::loadPatternOf)
 						)
 				)
@@ -252,7 +253,7 @@ public class CommandManager {
 			throw GIVE_NOT_CHISELABLE_EXCEPTION.create();
 		}
 
-		final int count = CommandUtils.hasArgument(context, "count") ? IntegerArgumentType.getInteger(context, "count") : 4096;
+		final int count = CommandUtils.hasArgument(context, "count") ? IntegerArgument.getInteger(context, "count") : 4096;
 
 		final IBitInventory inventory = IBitInventoryManager.getInstance().create(target);
 
@@ -326,7 +327,7 @@ public class CommandManager {
 
 	private int savePatternOf(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		final BlockPos target = BlockPosArgument.getLoadedBlockPos(context, "target");
-		final String name = StringArgumentType.getString(context, "name");
+		final String name = StringArgument.getString(context, "name");
 
 		ChiselsAndBits.getInstance().getNetworkChannel().sendToPlayer(
 						new ExportPatternCommandMessagePacket(target, name),
@@ -337,7 +338,7 @@ public class CommandManager {
 	}
 
 	private int loadPatternOf(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-		final String name = StringArgumentType.getString(context, "name");
+		final String name = StringArgument.getString(context, "name");
 
 		ChiselsAndBits.getInstance().getNetworkChannel().sendToPlayer(
 						new ImportPatternCommandMessagePacket(name),

@@ -34,8 +34,10 @@ import mod.chiselsandbits.registrars.ModModificationOperation;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -47,7 +49,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
@@ -164,8 +166,12 @@ public class ChiseledBlockItem extends BlockItem implements IChiseledBlockItem {
 			if (getBlock() instanceof ChiseledBlock chiseledBlock) {
 				level.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
 				final BlockState state = level.getBlockState(pos);
-				final SoundType soundtype = chiseledBlock.getSoundType(state, level, pos, player);
-				level.playSound(player, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+				final BlockSoundSet soundset = chiseledBlock.getSoundType(state, level, pos, player);
+				final SoundEvent placeSound = soundset.placeSound().map(Holder::value).orElse(null);
+
+				if (placeSound != null) {
+					level.playSound(player, pos, placeSound, SoundSource.BLOCKS, (soundset.volume() + 1.0F) / 2.0F, soundset.pitch() * 0.8F);
+				}
 			}
 
 			if (context.getPlayer() == null || !context.getPlayer().isCreative()) {

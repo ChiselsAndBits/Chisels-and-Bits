@@ -88,7 +88,7 @@ public class ChangeTrackerOperationsWidget extends AbstractChiselsAndBitsWidget 
 	}
 
 	@Override
-	protected void extractWidgetRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	protected void extractWidgetRenderState(final @NonNull GuiGraphicsExtractor graphics) {
 	}
 
 	public void updateState() {

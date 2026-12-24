@@ -15,8 +15,8 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -24,11 +24,11 @@ import net.minecraft.world.level.block.Block;
 public class BlockBitItemModelGenerator extends ModelProvider implements DataProvider {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new BlockBitItemModelGenerator(event.getGenerator()));
+		event.addProvider(BlockBitItemModelGenerator::new);
 	}
 
-	public BlockBitItemModelGenerator(final DataGenerator generator) {
-		super(generator.getPackOutput(), Constants.MOD_ID);
+	public BlockBitItemModelGenerator(final PackOutput output) {
+		super(output);
 	}
 
 	@Override

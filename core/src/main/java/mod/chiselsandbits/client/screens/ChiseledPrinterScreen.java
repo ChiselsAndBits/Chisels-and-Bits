@@ -4,8 +4,8 @@ import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.container.ChiseledPrinterContainer;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,9 +25,9 @@ public class ChiseledPrinterScreen extends AbstractContainerScreen<ChiseledPrint
 	}
 
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				GUI_TEXTURES,
 				this.leftPos,
 				this.topPos,
@@ -48,7 +48,7 @@ public class ChiseledPrinterScreen extends AbstractContainerScreen<ChiseledPrint
 		int scaledProgress = this.menu.getChiselProgressionScaled();
 
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				GUI_TEXTURES,
 				this.leftPos + 83 + scaledProgress,
 				this.topPos + 48,

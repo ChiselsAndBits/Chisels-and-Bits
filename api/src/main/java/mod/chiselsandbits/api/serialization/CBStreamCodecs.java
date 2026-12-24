@@ -307,7 +307,7 @@ public interface CBStreamCodecs {
 				try {
 					final LZ4FrameInputStream lz4FrameInputStream = new LZ4FrameInputStream(byteArrayInputStream);
 					final ByteBuf buf = Unpooled.wrappedBuffer(lz4FrameInputStream.readAllBytes());
-					final RegistryFriendlyByteBuf innerBuffer = new RegistryFriendlyByteBuf(buf, buffer.registryAccess());
+					final RegistryFriendlyByteBuf innerBuffer = new RegistryFriendlyByteBuf(buf, buffer.registries(), buffer.ids());
 
 					final T decoded = codec.decode(innerBuffer);
 
@@ -325,7 +325,7 @@ public interface CBStreamCodecs {
 			public void encode(RegistryFriendlyByteBuf buffer, T value) {
 				try {
 					final ByteBuf uncompressedBuffer = buffer.alloc().buffer();
-					final RegistryFriendlyByteBuf innerBuffer = new RegistryFriendlyByteBuf(uncompressedBuffer, buffer.registryAccess());
+					final RegistryFriendlyByteBuf innerBuffer = new RegistryFriendlyByteBuf(uncompressedBuffer, buffer.registries(), buffer.ids());
 					codec.encode(innerBuffer, value);
 					final byte[] uncompressedData = new byte[uncompressedBuffer.readableBytes()];
 					uncompressedBuffer.readBytes(uncompressedData);

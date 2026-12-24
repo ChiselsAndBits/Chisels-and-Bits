@@ -22,7 +22,7 @@ import net.minecraft.data.PackOutput;
 public class LangEntryLangGenerator implements DataProvider {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new LangEntryLangGenerator(event.getGenerator().getPackOutput()));
+		event.addProvider(LangEntryLangGenerator::new);
 	}
 
 	private final PackOutput generator;

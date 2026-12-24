@@ -25,7 +25,8 @@ public class TextureUtils {
 		int bufSize = width * height * pixSize;
 		GpuBuffer buffer = device.createBuffer(() -> "Texture output buffer", GpuBuffer.USAGE_COPY_DST | GpuBuffer.USAGE_MAP_READ, bufSize);
 		NativeImage destImage = new NativeImage(width, height, false);
-		cmdEncoder.copyTextureToBuffer(srcTexture, buffer, 0, () -> {
+		cmdEncoder.copyTextureToBuffer(srcTexture, buffer, 0L, 0);
+		RenderSystem.queueFencedTask(() -> {
 			try (GpuBufferSlice.MappedView read = buffer.map(true, false)) {
 				ByteBuffer data = read.data();
 
@@ -38,9 +39,7 @@ public class TextureUtils {
 			}
 
 			buffer.close();
-		},
-
-				0);
+		});
 		return destImage;
 	}
 }

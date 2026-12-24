@@ -23,7 +23,7 @@ import mod.chiselsandbits.utils.ItemStackUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -74,7 +74,7 @@ public class BitStorageBlockEntity extends BlockEntity implements Container {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider lookup) {
 		return saveWithFullMetadata(lookup);
 	}
 
@@ -391,7 +391,7 @@ public class BitStorageBlockEntity extends BlockEntity implements Container {
 		}
 
 		return Optional.of(new FluidInformation(
-				((LiquidBlock) state.blockState().getBlock()).fluid.getSource(),
+				((LiquidBlock) state.blockState().getBlock()).fluid.getSource().getType(),
 				amount,
 				DataComponentPatch.EMPTY
 		));
@@ -411,7 +411,7 @@ public class BitStorageBlockEntity extends BlockEntity implements Container {
 		}
 
 		return state.blockState().getBlock() instanceof LiquidBlock liquidBlock
-				&& !liquidBlock.fluid.getSource().isSame(Fluids.EMPTY);
+				&& liquidBlock.fluid.getSource().getType() != Fluids.EMPTY;
 	}
 
 	public void extractBits(final int count) {

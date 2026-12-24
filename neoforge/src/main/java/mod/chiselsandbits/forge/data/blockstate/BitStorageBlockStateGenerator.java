@@ -23,8 +23,8 @@ import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -32,11 +32,11 @@ import net.minecraft.world.level.block.Block;
 public class BitStorageBlockStateGenerator extends ModelProvider implements DataProvider {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new BitStorageBlockStateGenerator(event.getGenerator()));
+		event.addProvider(BitStorageBlockStateGenerator::new);
 	}
 
-	public BitStorageBlockStateGenerator(final DataGenerator gen) {
-		super(gen.getPackOutput(), Constants.MOD_ID);
+	public BitStorageBlockStateGenerator(final PackOutput output) {
+		super(output);
 	}
 
 	@Override

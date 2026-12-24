@@ -8,7 +8,7 @@ import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.client.icon.IconManager;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -47,7 +47,7 @@ public class RootGroupTopLeftSelectedToolModeIconRenderer implements ISelectedTo
 		TextureAtlasSprite sprite = IconManager.getInstance().getIcon(renderableMode.getIcon());
 
 		guiGraphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				sprite,
 				0,
 				0,

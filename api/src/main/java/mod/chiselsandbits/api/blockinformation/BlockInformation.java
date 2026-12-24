@@ -56,7 +56,7 @@ public record BlockInformation(
 	).apply(instance, BlockInformation::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, BlockInformation> STREAM_CODEC = StreamCodec.composite(
-			ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY),
+			Block.BLOCK_STATE_REGISTRY_STREAM_CODEC,
 			BlockInformation::blockState,
 			ByteBufCodecs.optional(IStateVariant.STREAM_CODEC),
 			BlockInformation::variant,

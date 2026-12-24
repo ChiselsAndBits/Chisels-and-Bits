@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import com.communi.suggestu.scena.core.registries.deferred.IRegistryObject;
-import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.client.model.item.InteractableItemModel;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -17,7 +16,7 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -25,9 +24,9 @@ public abstract class AbstractInteractableItemModelGenerator extends ModelProvid
 	private final IRegistryObject<Item, ? extends Item> targetRegistryObject;
 
 	protected AbstractInteractableItemModelGenerator(
-			final DataGenerator generator,
+			final PackOutput output,
 			final IRegistryObject<Item, ? extends Item> targetRegistryObject) {
-		super(generator.getPackOutput(), Constants.MOD_ID);
+		super(output);
 		this.targetRegistryObject = targetRegistryObject;
 	}
 

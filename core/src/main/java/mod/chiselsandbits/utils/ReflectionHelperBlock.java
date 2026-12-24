@@ -1,6 +1,7 @@
 package mod.chiselsandbits.utils;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.communi.suggestu.saecularia.caudices.core.block.IBlockWithWorldlyProperties;
 import com.google.common.collect.Lists;
@@ -24,7 +25,8 @@ import net.minecraft.world.level.SignalGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -136,9 +138,15 @@ public class ReflectionHelperBlock extends Block implements IBlockWithWorldlyPro
 	}
 
 	@Override
-	public SoundType getSoundType(BlockState state, LevelReader levelReader, BlockPos pos, @Nullable Entity entity) {
+	public BlockSoundSet getSoundType(BlockState state, LevelReader levelReader, BlockPos pos, @Nullable Entity entity) {
 		markMethod();
-		return SoundType.AMETHYST;
+		return levelReader.registryAccess().lookupOrThrow(Registries.BLOCK_SOUND_SET).getValueOrThrow(BlockSoundSets.AMETHYST_BLOCK);
+	}
+
+	@Override
+	protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState $$0) {
+		markMethod();
+		return Optional.of(BlockSoundSets.AMETHYST_BLOCK);
 	}
 
 	@Override

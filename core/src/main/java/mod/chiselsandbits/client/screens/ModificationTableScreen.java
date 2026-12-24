@@ -11,16 +11,15 @@ import mod.chiselsandbits.recipe.modificationtable.ModificationTableRecipe;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -57,24 +56,24 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float partialTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-		this.extractTooltip(graphics, mouseX, mouseY);
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		this.extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
 	}
 
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		int left = this.leftPos;
 		int top = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, left, top, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
 		int sliderOffset = (int) (41.0F * this.sliderProgress);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, left + 119, top + 15 + sliderOffset, this.imageWidth + (this.canScroll() ? 0 : 12), 0, 12, 15, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, left + 119, top + 15 + sliderOffset, this.imageWidth + (this.canScroll() ? 0 : 12), 0, 12, 15, 256, 256);
 
 		int recipesLeft = this.leftPos + 52;
 		int recipesTop = this.topPos + 14;
 		int recipeIndexOffsetMax = this.recipeIndexOffset + 12;
-		this.renderButtons(graphics, mouseX, mouseY, recipesLeft, recipesTop, recipeIndexOffsetMax);
+		this.renderButtons(graphics, graphics.mouseX(), graphics.mouseY(), recipesLeft, recipesTop, recipeIndexOffsetMax);
 		this.drawRecipesItems(graphics, recipesLeft, recipesTop, recipeIndexOffsetMax);
 
 		if (this.lastRenderedSelectedRecipeIndex != this.menu.getSelectedRecipe() && this.hasItemsInInputSlot) {
@@ -87,10 +86,7 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 		}
 	}
 
-	@Override
-	protected void extractTooltip(final GuiGraphicsExtractor graphics, final int x, final int y) {
-		super.extractTooltip(graphics, x, y);
-
+	private void extractTooltip(final GuiGraphicsExtractor graphics, final int x, final int y) {
 		if (this.hasItemsInInputSlot) {
 			int i = this.leftPos + 52;
 			int j = this.topPos + 14;
@@ -109,7 +105,7 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 							y,
 							DefaultTooltipPositioner.INSTANCE,
 							null,
-							true);
+							0);
 				}
 			}
 		}
@@ -131,7 +127,7 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 				resourcelocation = RECIPE_SPRITE;
 			}
 
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, resourcelocation, drawX, drawY - 1, 16, 18);
+			graphics.blitSprite(GuiPipeline.TEXTURED, resourcelocation, drawX, drawY - 1, 16, 18);
 		}
 	}
 
@@ -173,7 +169,7 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 				double d1 = mouseY - (double) (j + i1 / 4 * 18);
 				if (this.minecraft != null && this.minecraft.player != null && d0 >= 0.0D && d1 >= 0.0D && d0 < 16.0D && d1 < 18.0D
 						&& this.menu.clickMenuButton(this.minecraft.player, l)) {
-					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
+					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F, 0.25F));
 
 					if (this.minecraft.gameMode != null) {
 						this.minecraft.gameMode.handleInventoryButtonClick((this.menu).containerId, l);
@@ -203,7 +199,7 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 			int i = this.topPos + 14;
 			int j = i + 54;
 			this.sliderProgress = ((float) mouseY - (float) i - 7.5F) / ((float) (j - i) - 15.0F);
-			this.sliderProgress = Mth.clamp(this.sliderProgress, 0.0F, 1.0F);
+			this.sliderProgress = Math.clamp(this.sliderProgress, 0.0F, 1.0F);
 			this.recipeIndexOffset = (int) ((double) (this.sliderProgress * (float) this.getHiddenRows()) + 0.5D) * 4;
 			return true;
 		} else {
@@ -224,7 +220,7 @@ public class ModificationTableScreen extends AbstractContainerScreen<Modificatio
 		if (this.canScroll()) {
 			int i = this.getHiddenRows();
 			this.sliderProgress = (float) ((double) this.sliderProgress - deltaY / (double) i);
-			this.sliderProgress = Mth.clamp(this.sliderProgress, 0.0F, 1.0F);
+			this.sliderProgress = Math.clamp(this.sliderProgress, 0.0F, 1.0F);
 			this.recipeIndexOffset = (int) ((double) (this.sliderProgress * (float) i) + 0.5D) * 4;
 		}
 

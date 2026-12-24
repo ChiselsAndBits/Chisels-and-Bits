@@ -26,7 +26,7 @@ public class MultiStateSnapshotWidget extends AbstractChiselsAndBitsWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
 		graphics.fill(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, ColorUtils.pack(139));
 		graphics.fill(this.getX(), this.getY(), this.getX() + this.width - 1, this.getY() + this.height - 1, ColorUtils.pack(55));
 		graphics.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.width, this.getY() + this.height, ColorUtils.pack(ColorUtils.FULL_CHANNEL));

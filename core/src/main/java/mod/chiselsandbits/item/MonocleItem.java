@@ -4,13 +4,16 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
+import com.mojang.serialization.MapCodec;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior.DispenseResult;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,9 +27,17 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.AABB;
 
 public class MonocleItem extends Item {
-	public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = new DefaultDispenseItemBehavior() {
-		protected ItemStack execute(BlockSource source, ItemStack stack) {
-			return dispenseArmor(source, stack) ? stack : super.execute(source, stack);
+	public static final DispenseBehavior DISPENSE_ITEM_BEHAVIOR = new DispenseBehavior() {
+		@Override
+		public DispenseResult execute(BlockSource source, ItemStack stack) {
+			return dispenseArmor(source, stack)
+					? new DispenseResult.Success(stack)
+					: DropItemDispenseBehavior.INSTANCE.execute(source, stack);
+		}
+
+		@Override
+		public MapCodec<? extends DispenseBehavior> codec() {
+			return MapCodec.unit(this);
 		}
 	};
 
@@ -52,9 +63,8 @@ public class MonocleItem extends Item {
 	}
 
 	public MonocleItem(final Properties itemProperties) {
-		super(itemProperties.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(ArmorMaterials.GOLD.equipSound()).build()));
-
-		DispenserBlock.registerBehavior(this, DISPENSE_ITEM_BEHAVIOR);
+		super(itemProperties.component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(ArmorMaterials.GOLD.equipSound()).build())
+				.component(DataComponents.DISPENSE_BEHAVIOR, Holder.direct(List.of(DISPENSE_ITEM_BEHAVIOR))));
 	}
 
 	public static class MobCanWearArmorEntitySelector implements Predicate<Entity> {

@@ -158,7 +158,7 @@ public class ToolModeSelectionWidget<M extends IToolMode<G>, G extends IToolMode
 	}
 
 	@Override
-	protected void extractWidgetRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	protected void extractWidgetRenderState(final @NonNull GuiGraphicsExtractor graphics) {
 	}
 
 	private void nextPage() {
@@ -208,7 +208,7 @@ public class ToolModeSelectionWidget<M extends IToolMode<G>, G extends IToolMode
 		));
 
 		if (pages.size() == 1) {
-			this.pageSelectionWidget.visible = false;
+			this.pageSelectionWidget.setVisible(false);
 			this.pageSelectionWidget.active = false;
 		}
 	}

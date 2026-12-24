@@ -29,6 +29,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.Vec3;
 
@@ -114,7 +115,7 @@ public enum MeasuringMode implements IMeasuringMode {
 
 	@Override
 	public Vec3 getColorVector() {
-		final int color = getColor().getTextColor();
+		final int color = CommonColors.TEXTURE_TINT_COLORS.pick(getColor());
 
 		float r = (float) (color >> 16 & 255) / 255.0F;
 		float g = (float) (color >> 8 & 255) / 255.0F;

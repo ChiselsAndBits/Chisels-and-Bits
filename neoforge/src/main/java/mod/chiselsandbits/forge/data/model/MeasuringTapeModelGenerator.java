@@ -21,7 +21,7 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -33,13 +33,13 @@ public class MeasuringTapeModelGenerator extends ModelProvider {
 			ModelTemplates.FLAT_ITEM.requiredSlots.toArray(TextureSlot[]::new)
 	);
 
-	private MeasuringTapeModelGenerator(final DataGenerator generator) {
-		super(generator.getPackOutput(), Constants.MOD_ID);
+	private MeasuringTapeModelGenerator(final PackOutput output) {
+		super(output);
 	}
 
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new MeasuringTapeModelGenerator(event.getGenerator()));
+		event.addProvider(MeasuringTapeModelGenerator::new);
 	}
 
 	@Override

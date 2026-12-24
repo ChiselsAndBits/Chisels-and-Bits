@@ -22,7 +22,7 @@ import net.minecraft.data.PackOutput;
 public class KeyMapLangGenerator implements DataProvider {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new KeyMapLangGenerator(event.getGenerator().getPackOutput()));
+		event.addProvider(KeyMapLangGenerator::new);
 	}
 
 	private final PackOutput generator;

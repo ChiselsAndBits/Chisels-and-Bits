@@ -4,10 +4,10 @@ import mod.chiselsandbits.api.client.screen.widget.AbstractChiselsAndBitsButton;
 import org.jspecify.annotations.NonNull;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -55,10 +55,10 @@ public class GuiIconButton extends AbstractChiselsAndBitsButton {
 	}
 
 	@Override
-	protected void extractContents(final @NonNull GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final float a) {
+	protected void extractContents(final @NonNull GuiGraphicsExtractor guiGraphics) {
 		guiGraphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED,
-				SPRITES.get(this.active, this.isHoveredOrFocused()),
+				GuiPipeline.TEXTURED,
+				SPRITES.get(this.active, this.isHovered() || this.isFocused()),
 				this.getX(),
 				this.getY(),
 				this.getWidth(),
@@ -66,7 +66,7 @@ public class GuiIconButton extends AbstractChiselsAndBitsButton {
 		);
 
 		guiGraphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				getDefaultIcon(),
 				getX() + 2,
 				getY() + 2,

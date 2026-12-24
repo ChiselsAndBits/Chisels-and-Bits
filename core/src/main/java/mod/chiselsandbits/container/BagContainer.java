@@ -37,7 +37,7 @@ public class BagContainer extends AbstractContainerMenu {
 
 		for (int yOffset = 0; yOffset < 7; ++yOffset) {
 			for (int xOffset = 0; xOffset < 9; ++xOffset) {
-				addCustomSlot(new BitSlot(visibleInventory, xOffset + yOffset * 9, 8 + xOffset * OUTER_SLOT_SIZE, 18 + yOffset * OUTER_SLOT_SIZE));
+				addCustomSlot(new BitSlot(visibleInventory, xOffset + yOffset * 9, 8 + xOffset * OUTER_SLOT_SIZE, 18 + yOffset * OUTER_SLOT_SIZE, Slot.Section.CONTAINER));
 			}
 		}
 
@@ -46,15 +46,15 @@ public class BagContainer extends AbstractContainerMenu {
 				addSlot(new Slot(thePlayer.getInventory(),
 						yPlayerInventory + xPlayerInventory * 9 + 9,
 						8 + yPlayerInventory * OUTER_SLOT_SIZE,
-						104 + xPlayerInventory * OUTER_SLOT_SIZE + playerInventoryOffset));
+						104 + xPlayerInventory * OUTER_SLOT_SIZE + playerInventoryOffset, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int xToolbar = 0; xToolbar < 9; ++xToolbar) {
 			if (thePlayer.getInventory().getSelectedSlot() == xToolbar) {
-				addSlot(bagSlot = new ReadonlySlot(thePlayer.getInventory(), xToolbar, 8 + xToolbar * OUTER_SLOT_SIZE, 162 + playerInventoryOffset));
+				addSlot(bagSlot = new ReadonlySlot(thePlayer.getInventory(), xToolbar, 8 + xToolbar * OUTER_SLOT_SIZE, 162 + playerInventoryOffset, Slot.Section.HOTBAR));
 			} else {
-				addSlot(new Slot(thePlayer.getInventory(), xToolbar, 8 + xToolbar * OUTER_SLOT_SIZE, 162 + playerInventoryOffset));
+				addSlot(new Slot(thePlayer.getInventory(), xToolbar, 8 + xToolbar * OUTER_SLOT_SIZE, 162 + playerInventoryOffset, Slot.Section.HOTBAR));
 			}
 		}
 

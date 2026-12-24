@@ -115,3 +115,4 @@ gradle-app.setting
 .cache
 
 goals
+logs/

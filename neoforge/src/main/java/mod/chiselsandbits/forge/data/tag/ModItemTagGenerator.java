@@ -2,7 +2,6 @@ package mod.chiselsandbits.forge.data.tag;
 
 import java.util.concurrent.CompletableFuture;
 
-import mod.chiselsandbits.api.util.constants.Constants;
 import mod.chiselsandbits.registrars.ModItems;
 import mod.chiselsandbits.registrars.ModTags;
 import org.jspecify.annotations.NonNull;
@@ -15,7 +14,7 @@ import net.minecraft.tags.ItemTags;
 @SuppressWarnings("unchecked")
 public class ModItemTagGenerator extends net.neoforged.neoforge.common.data.ItemTagsProvider {
 	public ModItemTagGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> holderProvider) {
-		super(packOutput, holderProvider, Constants.MOD_ID);
+		super(packOutput, holderProvider);
 	}
 
 	@Override

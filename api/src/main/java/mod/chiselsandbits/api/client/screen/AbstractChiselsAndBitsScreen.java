@@ -17,8 +17,6 @@ import net.minecraft.network.chat.Component;
  * Custom screens which inherit from this class implement custom logic related to chisels and bits widgets and buttons.
  */
 public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndBitsScreen {
-	private boolean isInitialized = false;
-
 	private final List<IChiselsAndBitsWidget> widgets = Lists.newArrayList();
 	private final List<Renderable> renderables = Lists.newArrayList();
 
@@ -34,7 +32,6 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 	@Override
 	protected void init() {
 		super.init();
-		this.isInitialized = true;
 
 		this.children().stream().filter(IChiselsAndBitsWidget.class::isInstance)
 				.map(IChiselsAndBitsWidget.class::cast)
@@ -44,17 +41,6 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 	@Override
 	public <T extends GuiEventListener & Renderable & NarratableEntry> T addRenderableWidget(final T button) {
 		return super.addRenderableWidget(button);
-	}
-
-	@Override
-	protected <T extends Renderable> T addRenderableOnly(final T widget) {
-		final T resultingWidget = super.addRenderableOnly(widget);
-
-		if (resultingWidget instanceof Renderable) {
-			this.renderables.add(resultingWidget);
-		}
-
-		return resultingWidget;
 	}
 
 	@Override
@@ -108,8 +94,8 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 	}
 
 	@Override
-	public boolean isInitialized() {
-		return isInitialized;
+	public boolean hasBeenInitialized() {
+		return isInitialized();
 	}
 
 	/**
@@ -122,11 +108,11 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final float partialTickTime) {
+	public void extractRenderState(final GuiGraphicsExtractor guiGraphics) {
 		final List<Renderable> renderTargets = new ArrayList<>(this.renderables);
 
 		for (Renderable widget : renderTargets) {
-			widget.extractRenderState(guiGraphics, mouseX, mouseY, partialTickTime);
+			widget.extractRenderState(guiGraphics);
 		}
 	}
 }

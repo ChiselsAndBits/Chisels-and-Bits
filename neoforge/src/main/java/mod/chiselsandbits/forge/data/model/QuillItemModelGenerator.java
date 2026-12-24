@@ -7,17 +7,17 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class QuillItemModelGenerator extends AbstractInteractableItemModelGenerator {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new QuillItemModelGenerator(event.getGenerator()));
+		event.addProvider(QuillItemModelGenerator::new);
 	}
 
-	public QuillItemModelGenerator(final DataGenerator generator) {
-		super(generator, ModItems.QUILL);
+	public QuillItemModelGenerator(final PackOutput output) {
+		super(output, ModItems.QUILL);
 	}
 
 	@Override

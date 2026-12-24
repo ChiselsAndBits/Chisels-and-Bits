@@ -33,7 +33,8 @@ public class TagExporterEntrypoint implements IChiselsAndBitsPlugin {
 				.register(minecraftServer -> {
 					LOGGER.info("Starting wiki C&B Plugin data exporter.");
 					setServer(minecraftServer);
-					WikiDataExporter.runModule(TagExporterFactory.NAME);
+					WikiDataExporter.initialize();
+					WikiDataExporter.runModules();
 				});
 
 		LOGGER.info("Loaded wiki C&B Plugin.");

@@ -21,20 +21,20 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class ChiseledBlockBlockStateGenerator extends ModelProvider implements DataProvider {
-	public ChiseledBlockBlockStateGenerator(final DataGenerator gen) {
-		super(gen.getPackOutput(), Constants.MOD_ID);
+	public ChiseledBlockBlockStateGenerator(final PackOutput output) {
+		super(output);
 	}
 
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new ChiseledBlockBlockStateGenerator(event.getGenerator()));
+		event.addProvider(ChiseledBlockBlockStateGenerator::new);
 	}
 
 	@Override

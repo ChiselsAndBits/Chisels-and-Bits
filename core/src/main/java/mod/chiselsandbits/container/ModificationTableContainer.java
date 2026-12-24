@@ -62,8 +62,8 @@ public class ModificationTableContainer extends AbstractContainerMenu {
 		super(ModContainerTypes.MODIFICATION_TABLE.get(), windowIdIn);
 		this.worldPosCallable = worldPosCallableIn;
 		this.world = playerInventoryIn.player.level();
-		this.inputInventorySlot = this.addSlot(new Slot(this.inputInventory, 0, 20, 33));
-		this.outputInventorySlot = this.addSlot(new Slot(this.inventory, 1, 143, 33) {
+		this.inputInventorySlot = this.addSlot(new Slot(this.inputInventory, 0, 20, 33, Slot.Section.INPUT));
+		this.outputInventorySlot = this.addSlot(new Slot(this.inventory, 1, 143, 33, Slot.Section.RESULT) {
 			/**
 			 * Check if the stack is allowed to be placed in this slot, used for armor slots as well as furnace fuel.
 			 */
@@ -94,12 +94,12 @@ public class ModificationTableContainer extends AbstractContainerMenu {
 
 		for (int i = 0; i < 3; ++i) {
 			for (int j = 0; j < 9; ++j) {
-				this.addSlot(new Slot(playerInventoryIn, j + i * 9 + 9, 8 + j * 18, 115 + i * 18));
+				this.addSlot(new Slot(playerInventoryIn, j + i * 9 + 9, 8 + j * 18, 115 + i * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int k = 0; k < 9; ++k) {
-			this.addSlot(new Slot(playerInventoryIn, k, 8 + k * 18, 173));
+			this.addSlot(new Slot(playerInventoryIn, k, 8 + k * 18, 173, Slot.Section.HOTBAR));
 		}
 
 		this.addDataSlot(this.selectedRecipe);

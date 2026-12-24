@@ -9,5 +9,5 @@ public interface IChiselsAndBitsScreen {
 	 *
 	 * @return {@code true} if the screen has been initialized, {@code false} otherwise.
 	 */
-	boolean isInitialized();
+	boolean hasBeenInitialized();
 }

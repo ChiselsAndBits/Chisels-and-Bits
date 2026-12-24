@@ -1,5 +1,7 @@
 package mod.chiselsandbits.client.screens;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import mod.chiselsandbits.ChiselsAndBits;
@@ -19,9 +21,10 @@ import org.jspecify.annotations.NonNull;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -156,18 +159,21 @@ public class BitBagScreen extends AbstractContainerScreen<BagContainer> {
 	}
 
 	@Override
-	protected boolean hasClickedOutside(final double x, final double y, final int left, final int top) {
+	protected boolean hasClickedOutside(final double x, final double y) {
 		final boolean doThrow = !dontThrow;
 
 		if (requireConfirm && dontThrow) {
 			dontThrow = false;
 		}
 
-		return doThrow && super.hasClickedOutside(x, y, left, top);
+		return doThrow && super.hasClickedOutside(x, y);
 	}
 
 	@Override
-	public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float partialTicks) {
+	public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics) {
+		final int mouseX = graphics.mouseX();
+		final int mouseY = graphics.mouseY();
+
 		if (trashBtn.isMouseOver(mouseX, mouseY)) {
 			if (isValidBitItem()) {
 				final Component msgNotConfirm =
@@ -183,41 +189,28 @@ public class BitBagScreen extends AbstractContainerScreen<BagContainer> {
 			requireConfirm = true;
 		}
 
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	@Override
-	protected void extractSlot(final @NonNull GuiGraphicsExtractor guiGraphics, final @NonNull Slot slot, final int mouseX, final int mouseY) {
-		if (!(slot instanceof BitSlot bitSlot)) {
-			super.extractSlot(guiGraphics, slot, mouseX, mouseY);
-			return;
+	protected void updateSlotWidgets() {
+		final List<SlotWidget> slotWidgets = new ArrayList<>();
+
+		for (final Slot slot : menu.slots) {
+			if (slot instanceof BitSlot bitSlot) {
+				slotWidgets.add(new BitSlotWidget(bitSlot, minecraft, imageWidth, leftPos, topPos));
+			} else {
+				slotWidgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, SlotWidget.defaultTooltip(minecraft)));
+			}
 		}
 
-		final ItemStack currentContents = bitSlot.getItem();
-		bitSlot.set(currentContents.copyWithCount(1));
-		super.extractSlot(guiGraphics, bitSlot, mouseX, mouseY);
-		bitSlot.set(currentContents);
-
-		if (currentContents.getCount() != 0) {
-			guiGraphics.pose().pushMatrix();
-			guiGraphics.pose().scale(0.5f, 0.5f);
-
-			String countString = String.valueOf(currentContents.getCount());
-			guiGraphics.text(font,
-					countString,
-					(slot.x + 19 - 3) * 2 - font.width(countString),
-					(slot.y + 9 + 3) * 2,
-					-1,
-					true);
-
-			guiGraphics.pose().popMatrix();
-		}
+		setSlotWidgets(slotWidgets);
 	}
 
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float partialTicks) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				BAG_GUI_TEXTURE,
 				this.leftPos,
 				this.topPos,
@@ -244,5 +237,39 @@ public class BitBagScreen extends AbstractContainerScreen<BagContainer> {
 
 	private boolean isCurrentlyFiltered() {
 		return getBagContainer().getBagStack().getItem() instanceof BitBagItem bitBagItem && bitBagItem.isFilteredPickupInventory(getBagContainer().getBagStack());
+	}
+
+	private class BitSlotWidget extends SlotWidget {
+		private BitSlotWidget(final Slot slot, final Minecraft minecraft, final int containerWidth, final int x, final int y) {
+			super(slot, minecraft, containerWidth, x, y, SlotWidget.defaultTooltip(minecraft));
+		}
+
+		@Override
+		protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
+			final BitSlot bitSlot = (BitSlot) slot();
+
+			final ItemStack currentContents = bitSlot.getItem();
+			bitSlot.set(currentContents.copyWithCount(1));
+
+			super.extractWidgetRenderState(graphics);
+
+			bitSlot.set(currentContents);
+
+			if (currentContents.getCount() != 0) {
+				graphics.pose().pushMatrix();
+				graphics.pose().translate(getX() + 1 - slot().x, getY() + 1 - slot().y);
+				graphics.pose().scale(0.5f, 0.5f);
+
+				final String countString = String.valueOf(currentContents.getCount());
+				graphics.text(font,
+						countString,
+						(slot().x + 19 - 3) * 2 - font.width(countString),
+						(slot().y + 9 + 3) * 2,
+						-1,
+						true);
+
+				graphics.pose().popMatrix();
+			}
+		}
 	}
 }

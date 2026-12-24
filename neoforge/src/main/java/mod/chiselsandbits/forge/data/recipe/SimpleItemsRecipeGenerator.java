@@ -52,7 +52,7 @@ public class SimpleItemsRecipeGenerator extends AbstractRecipeGenerator {
 						"cg; s; ",
 						ImmutableMap.of(
 								'c', ModTags.Items.CHISEL,
-								'g', Tags.Items.GLASS_BLOCKS,
+								'g', ModTags.Items.GLASS_BLOCKS,
 								's', Tags.Items.RODS_WOODEN
 						),
 						ImmutableMap.of()

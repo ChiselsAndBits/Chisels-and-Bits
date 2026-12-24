@@ -7,17 +7,17 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class UnsealItemModelGenerator extends AbstractInteractableItemModelGenerator {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new UnsealItemModelGenerator(event.getGenerator()));
+		event.addProvider(UnsealItemModelGenerator::new);
 	}
 
-	public UnsealItemModelGenerator(final DataGenerator generator) {
-		super(generator, ModItems.UNSEAL_ITEM);
+	public UnsealItemModelGenerator(final PackOutput output) {
+		super(output, ModItems.UNSEAL_ITEM);
 	}
 
 	@Override

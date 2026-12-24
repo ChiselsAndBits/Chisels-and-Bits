@@ -14,21 +14,21 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class ReflectionHelperBlockStateGenerator extends ModelProvider implements DataProvider {
-	public ReflectionHelperBlockStateGenerator(final DataGenerator gen) {
-		super(gen.getPackOutput(), Constants.MOD_ID);
+	public ReflectionHelperBlockStateGenerator(final PackOutput output) {
+		super(output);
 	}
 
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new ReflectionHelperBlockStateGenerator(event.getGenerator()));
+		event.addProvider(ReflectionHelperBlockStateGenerator::new);
 	}
 
 	@Override

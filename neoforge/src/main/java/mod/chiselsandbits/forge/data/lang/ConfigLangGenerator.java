@@ -21,7 +21,7 @@ import net.minecraft.data.PackOutput;
 public class ConfigLangGenerator implements DataProvider {
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new ConfigLangGenerator(event.getGenerator().getPackOutput()));
+		event.addProvider(ConfigLangGenerator::new);
 	}
 
 	private final PackOutput packOutput;

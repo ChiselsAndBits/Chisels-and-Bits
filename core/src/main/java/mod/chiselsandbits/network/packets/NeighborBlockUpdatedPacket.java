@@ -35,7 +35,7 @@ public final class NeighborBlockUpdatedPacket extends ModPacket {
 	@Override
 	public void writePayload(final RegistryFriendlyByteBuf buffer) {
 		buffer.writeBlockPos(this.toUpdate);
-		buffer.writeById(buffer.registryAccess().lookupOrThrow(Registries.BLOCK)::getId, this.neighborBlock);
+		buffer.writeById(buffer.ids().idMapOrThrow(Registries.BLOCK)::getIdOrThrow, this.neighborBlock);
 		buffer.writeNullable(
 				this.orientation,
 				Orientation.STREAM_CODEC
@@ -45,7 +45,7 @@ public final class NeighborBlockUpdatedPacket extends ModPacket {
 	@Override
 	public void readPayload(final RegistryFriendlyByteBuf buffer) {
 		this.toUpdate = buffer.readBlockPos();
-		this.neighborBlock = buffer.readById(buffer.registryAccess().lookupOrThrow(Registries.BLOCK)::byIdOrThrow);
+		this.neighborBlock = buffer.readById(buffer.ids().idMapOrThrow(Registries.BLOCK)::byIdOrThrow);
 		this.orientation = buffer.readNullable(Orientation.STREAM_CODEC);
 	}
 

@@ -22,12 +22,12 @@ import net.minecraft.world.level.block.Block;
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class GenericItemModelGenerator extends ModelProvider {
 	public GenericItemModelGenerator(final PackOutput output) {
-		super(output, Constants.MOD_ID);
+		super(output);
 	}
 
 	@SubscribeEvent
 	public static void dataGeneratorSetup(final GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, new GenericItemModelGenerator(event.getGenerator().getPackOutput()));
+		event.addProvider(GenericItemModelGenerator::new);
 	}
 
 	@Override

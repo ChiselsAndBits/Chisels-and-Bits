@@ -16,16 +16,19 @@ import mod.chiselsandbits.command.CommandManager;
 import org.junit.jupiter.api.Test;
 
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.PermissionSet;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Tier B (booted JUnit, {@code :neoforge:testJunit}): {@link CommandManager#register} needs a real
  * {@link CommandBuildContext} (the {@code state} argument is {@code BlockStateArgument.block(context)}), which
  * requires booted registries, so the plain-JVM core tier cannot host this test. The tree is built with
- * {@code VanillaRegistries.createLookup()} and asserted literally: the registered root exposes the documented
+ * {@code Commands.createValidationContext()} and asserted literally: the registered root exposes the documented
  * subcommands, a real parse of {@code candb clear...} resolves the expected node path, and the root literal is
  * gated on gamemaster permissions.
  */
@@ -33,7 +36,11 @@ final class CommandTreeProbeTest {
 	private static final List<String> SUBCOMMANDS = List.of("clear", "fill", "give", "load", "profiling", "redo", "save", "stats", "undo");
 
 	private static CommandBuildContext context() {
-		return Commands.createValidationContext(VanillaRegistries.createWorldLookup());
+		return Commands.createValidationContext();
+	}
+
+	private static CommandSourceStack source(final PermissionSet permissions) {
+		return new CommandSourceStack(CommandSource.NULL, Vec3.ZERO, Vec2.ZERO, null, permissions, (Component) null, null);
 	}
 
 	private static CommandDispatcher<CommandSourceStack> registeredDispatcher() {
@@ -43,7 +50,7 @@ final class CommandTreeProbeTest {
 	}
 
 	private static List<String> nodePath(final CommandDispatcher<CommandSourceStack> dispatcher, final String input) {
-		final ParseResults<CommandSourceStack> parse = dispatcher.parse(input, Commands.createCompilationContext(PermissionSet.ALL_PERMISSIONS));
+		final ParseResults<CommandSourceStack> parse = dispatcher.parse(input, source(PermissionSet.ALL_PERMISSIONS));
 		return parse.getContext().getNodes().stream().map(n -> n.getNode().getName()).toList();
 	}
 
@@ -77,9 +84,9 @@ final class CommandTreeProbeTest {
 	void gamemasterPermissionIsEnforcedOnRoot() {
 		final CommandNode<CommandSourceStack> candb = registeredDispatcher().getRoot().getChild("candb");
 
-		assertEquals(false, candb.canUse(Commands.createCompilationContext(PermissionSet.NO_PERMISSIONS)),
+		assertEquals(false, candb.canUse(source(PermissionSet.NO_PERMISSIONS)),
 				"a source without permissions must not be able to run 'candb'");
-		assertEquals(true, candb.canUse(Commands.createCompilationContext(PermissionSet.ALL_PERMISSIONS)),
+		assertEquals(true, candb.canUse(source(PermissionSet.ALL_PERMISSIONS)),
 				"a source with all permissions must be able to run 'candb'");
 	}
 }

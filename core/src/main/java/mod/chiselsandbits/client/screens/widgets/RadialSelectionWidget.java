@@ -15,9 +15,9 @@ import mod.chiselsandbits.client.screens.pips.Torus;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
@@ -178,7 +178,10 @@ public class RadialSelectionWidget extends AbstractChiselsAndBitsWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
+		final int mouseX = graphics.mouseX();
+		final int mouseY = graphics.mouseY();
+
 		final IRenderableMode current = currentlySelectedModeSupplier.get();
 
 		final int selectableItemCount = modes.size();
@@ -482,7 +485,7 @@ public class RadialSelectionWidget extends AbstractChiselsAndBitsWidget {
 		graphics.pose().pushMatrix();
 		graphics.pose().scale(iconScaleFactor);
 		graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				IconManager.getInstance().getIcon(mode.getIcon()),
 				(int) (iconStartX * 1f / iconScaleFactor),
 				(int) (iconStartY * 1f / iconScaleFactor),
