@@ -7,6 +7,7 @@ import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /**
  * Builds an all-air structure template in memory, sized for the game tests.
@@ -40,6 +41,9 @@ final class EmptyStructureTemplate {
 		tag.put("blocks", new ListTag());
 		tag.put("entities", new ListTag());
 
-		server.getStructureTemplateManager().getOrEmpty(id).load(server.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
+		// 26.4 made StructureTemplate.load static and getOrEmpty non-storing: build the template
+		// and store it explicitly, or test placement resolves nothing and fails on tick 0.
+		final StructureTemplate template = StructureTemplate.load(server.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
+		server.getStructureTemplateManager().store(id, template);
 	}
 }
