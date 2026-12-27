@@ -13,7 +13,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -46,17 +45,12 @@ public class Forge {
 
 	@Mod(value = Constants.MOD_ID, dist = Dist.CLIENT)
 	public static final class Client {
-		public Client(IEventBus modBus, ModContainer container) {
+		public Client(ModContainer container) {
 			LOGGER.info("Initialized Chisels&Bits-Forge client");
 			//We need to use the platform initialization manager to handle the init in the constructor since this runs in parallel with scena itself.
 			PlatformInitializationHandler.getInstance().onInit(platform -> {
 				setChiselsAndBitsClient(new ChiselsAndBitsClient());
 			});
-
-			//Block entity renderers and menu screens resolve deferred registry objects, which are only
-			//populated after registry generation - too late during mod construction. Register them once
-			//client setup runs instead.
-			modBus.addListener((Consumer<FMLClientSetupEvent>) event -> chiselsAndBitsClient.onClientSetup());
 
 			container.registerExtensionPoint(IConfigScreenFactory.class, (mc, parent) -> new ConfigurationScreen(container, parent));
 		}

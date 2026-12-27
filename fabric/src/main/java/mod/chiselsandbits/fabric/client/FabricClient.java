@@ -18,7 +18,6 @@ public class FabricClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		LOGGER.info("Initialized chisels-and-bits for Fabric client module");
 		setChiselsAndBits(new ChiselsAndBitsClient());
-		chiselsAndBits.onClientSetup();
 	}
 
 	public void setChiselsAndBits(final ChiselsAndBitsClient chiselsAndBits) {
