@@ -56,6 +56,14 @@ afterEvaluate {
                 systemProperty 'chiselsandbits.config.clamp', 'true'
             }
         }
+        // The texture export renders headlessly on CI, where the only Vulkan device is the CPU-based
+        // software driver (lavapipe). renderpearl skips CPU Vulkan devices unless this property is set,
+        // which makes the export fail there with "Vulkan is not supported".
+        named('exportTextures') {
+            if (System.getenv('CI') != null) {
+                systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
+            }
+        }
     }
 
     // The plain :test task runs the same JUnit-in-Minecraft boot as :testJunit; NeoGradle only configures the

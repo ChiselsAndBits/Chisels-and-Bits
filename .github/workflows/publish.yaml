@@ -151,10 +151,10 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install software OpenGL rendering
+      - name: Install software rendering (OpenGL and Vulkan)
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri mesa-utils
+          sudo apt-get install -y xvfb libgl1-mesa-dri mesa-utils mesa-vulkan-drivers
 
       - name: Download and extract JAR artifacts from publish job
         if: ${{ needs.publish.result == 'success' }}
