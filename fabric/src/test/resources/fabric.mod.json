@@ -15,6 +15,7 @@
       "mod.chiselsandbits.fabric.test.BitPreviewFabricClientGameTest",
       "mod.chiselsandbits.fabric.test.BitInWorldFabricClientGameTest",
       "mod.chiselsandbits.fabric.test.ClipboardGameTest",
+      "mod.chiselsandbits.fabric.test.ToolMenuRadialFabricClientGameTest",
       "mod.chiselsandbits.fabric.test.ClientShutdownGameTest"
     ]
   },

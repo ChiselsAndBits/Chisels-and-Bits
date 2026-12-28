@@ -21,6 +21,13 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 	private final List<Renderable> renderables = Lists.newArrayList();
 
 	/**
+	 * Chisels and Bits tracks its own initialization state. Vanilla only considers a screen initialized once
+	 * {@link Screen#init(int, int)} has fully returned, but subclasses add their widgets during {@link #init()}
+	 * and those widgets must be initialized as soon as they are added, so this flag is raised before that.
+	 */
+	private boolean isInitialized = false;
+
+	/**
 	 * Creates a new screen, playing the narration message when opened.
 	 *
 	 * @param narrationMessage The narration message for the screen.
@@ -32,6 +39,8 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 	@Override
 	protected void init() {
 		super.init();
+
+		this.isInitialized = true;
 
 		this.children().stream().filter(IChiselsAndBitsWidget.class::isInstance)
 				.map(IChiselsAndBitsWidget.class::cast)
@@ -47,7 +56,7 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 	public <T extends GuiEventListener & NarratableEntry> T addWidget(final T widget) {
 		final T resultingWidget = super.addWidget(widget);
 
-		if (isInitialized() && widget instanceof IChiselsAndBitsWidget) {
+		if (this.isInitialized && widget instanceof IChiselsAndBitsWidget) {
 			widgets.add((IChiselsAndBitsWidget) resultingWidget);
 			((IChiselsAndBitsWidget) widget).init();
 		}
@@ -95,7 +104,7 @@ public class AbstractChiselsAndBitsScreen extends Screen implements IChiselsAndB
 
 	@Override
 	public boolean hasBeenInitialized() {
-		return isInitialized();
+		return this.isInitialized;
 	}
 
 	/**
