@@ -70,7 +70,7 @@ public class NetworkChannel {
 		register(SortBagGuiPacket.TYPE, SortBagGuiPacket.streamCodec(SortBagGuiPacket::new), PayloadDirection.SERVERBOUND);
 		register(ConvertBagGuiPacket.TYPE, ConvertBagGuiPacket.streamCodec(ConvertBagGuiPacket::new), PayloadDirection.SERVERBOUND);
 		register(UpdateBagModesPacket.TYPE, UpdateBagModesPacket.streamCodec(UpdateBagModesPacket::new), PayloadDirection.SERVERBOUND);
-		register(MeasurementUpdatedPacket.TYPE, MeasurementUpdatedPacket.streamCodec(MeasurementUpdatedPacket::new), PayloadDirection.CLIENTBOUND);
+		register(MeasurementUpdatedPacket.TYPE, MeasurementUpdatedPacket.streamCodec(MeasurementUpdatedPacket::new), PayloadDirection.SERVERBOUND);
 		register(MeasurementsUpdatedPacket.TYPE, MeasurementsUpdatedPacket.streamCodec(MeasurementsUpdatedPacket::new), PayloadDirection.CLIENTBOUND);
 		register(MeasurementsResetPacket.TYPE, MeasurementsResetPacket.streamCodec(MeasurementsResetPacket::new), PayloadDirection.SERVERBOUND);
 		register(NeighborBlockUpdatedPacket.TYPE, NeighborBlockUpdatedPacket.streamCodec(NeighborBlockUpdatedPacket::new), PayloadDirection.CLIENTBOUND);
@@ -80,7 +80,7 @@ public class NetworkChannel {
 		register(InputTrackerStatusUpdatePacket.TYPE, InputTrackerStatusUpdatePacket.streamCodec(InputTrackerStatusUpdatePacket::new), PayloadDirection.SERVERBOUND);
 		register(AddMultiStateItemStackToClipboardPacket.TYPE, AddMultiStateItemStackToClipboardPacket.streamCodec(AddMultiStateItemStackToClipboardPacket::new), PayloadDirection.SERVERBOUND);
 		register(ExportPatternCommandMessagePacket.TYPE, ExportPatternCommandMessagePacket.streamCodec(ExportPatternCommandMessagePacket::new), PayloadDirection.CLIENTBOUND);
-		register(ImportPatternCommandMessagePacket.TYPE, ImportPatternCommandMessagePacket.streamCodec(ImportPatternCommandMessagePacket::new), PayloadDirection.SERVERBOUND);
+		register(ImportPatternCommandMessagePacket.TYPE, ImportPatternCommandMessagePacket.streamCodec(ImportPatternCommandMessagePacket::new), PayloadDirection.CLIENTBOUND);
 		register(GivePlayerPatternCommandPacket.TYPE, GivePlayerPatternCommandPacket.streamCodec(GivePlayerPatternCommandPacket::new), PayloadDirection.SERVERBOUND);
 		register(ModificationRecipesUpdated.TYPE, ModificationRecipesUpdated.streamCodec(ModificationRecipesUpdated::new), PayloadDirection.CLIENTBOUND);
 	}
