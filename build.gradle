@@ -1,7 +1,7 @@
 import org.apache.tools.ant.filters.ReplaceTokens
 
-apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/git.gradle'
-apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/util.gradle'
+apply from: 'gradle/scripts/git.gradle'
+apply from: 'gradle/scripts/util.gradle'
 
 project.group = "mod.chiselsandbits"
 project.version =
@@ -199,8 +199,8 @@ subprojects { subProject ->
         configure.plugin("maven-publish")
     }
 
-    subProject.apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/git.gradle'
-    subProject.apply from: 'https://raw.githubusercontent.com/ldtteam/OperaPublicaCreator/main/gradle/modules/util.gradle'
+    subProject.apply from: rootProject.file('gradle/scripts/git.gradle')
+    subProject.apply from: rootProject.file('gradle/scripts/util.gradle')
 
     subProject.archivesBaseName = "${rootProject.name}-${subProject.name}"
 

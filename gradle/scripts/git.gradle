@@ -1,0 +1,18 @@
+// Vendored stub of ldtteam/OperaPublicaCreator's gradle/modules/git.gradle.
+//
+// Upstream pulls org.ajoberstar:grgit:3.3 into the buildscript classpath and
+// exposes ext.git.repository / ext.git.branch. Its transitive dependencies
+// (org.eclipse.jgit 4.5.0.201609210915-r, com.jcraft:jsch 0.1.54,
+// jsch.agentproxy.* 0.0.9, org.slf4j 1.7.21) are no longer resolvable from
+// the retired files.minecraftforge.net/maven mirror, which broke evaluation
+// of every project on this branch.
+//
+// Nothing in this repository reads ext.git (verified across all *.gradle and
+// the GitHub workflows), so the grgit-backed values are replaced with inert
+// placeholders and the buildscript dependency is dropped.
+// See gradle/scripts/util.gradle for the verbatim upstream OPC utilities
+// (version math) that this branch still uses.
+ext.git = [
+        repositry: new Object(),
+        branch: new Object()
+]
