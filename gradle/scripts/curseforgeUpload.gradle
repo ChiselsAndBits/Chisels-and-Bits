@@ -74,7 +74,8 @@ ext.curseforgeUpload = { Map args ->
     def candidates = versions.findAll { Map v -> allowedTypeIds.contains((v.gameVersionTypeID as Integer)) }
     Map<String, Integer> nameToId = candidates.collectEntries { Map v -> [(v.name?.toString()?.trim() ?: ''), (v.id as Integer)] }
 
-    List<Integer> gameVersionIds = versionNames.collect { String name ->
+    List<Integer> gameVersionIds = versionNames.collect { Object nameObj ->
+        String name = nameObj.toString().trim()
         Integer id = nameToId[name]
         if (id == null) {
             // case-insensitive fallback (CF has historically been inconsistent)

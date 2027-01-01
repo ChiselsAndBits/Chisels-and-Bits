@@ -187,7 +187,7 @@ tasks.register('curseforge') { task ->
                 apiKey: hasCurseApiKey ? opc.getProperty("curseApiKey") ?: opc.getProperty("CURSEAPIKEY") : null,
                 projectId: 231095L,
                 artifactFile: tasks.jarJar.archiveFile.get().asFile,
-                versionNames: ["Java ${java.toolchain.languageVersion.get().asInt()}", project.minecraftVersion, "Client", "Server"] + opc.getStringListProperty("additionalMinecraftVersions"),
+                versionNames: ["Java ${java.toolchain.languageVersion.get().asInt()}", project.minecraftVersion, "Client", "Server"] + (opc.getStringListProperty("additionalMinecraftVersions") as List),
                 changelogFile: rootProject.file('changelog.md'),
                 releaseType: 'release'
         )
