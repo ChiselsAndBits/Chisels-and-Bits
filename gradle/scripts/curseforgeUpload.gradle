@@ -109,7 +109,7 @@ ext.curseforgeUpload = { Map args ->
             HttpRequest.newBuilder(URI.create("$API_BASE/api/projects/$projectId/upload-file"))
                     .header('X-Api-Token', apiKey)
                     .header('Content-Type', "multipart/form-data; boundary=$boundary")
-                    .POST(HttpRequest.BodyPublishers.ofBytes(out.toByteArray()))
+                    .POST(HttpRequest.BodyPublishers.ofByteArray(out.toByteArray()))
                     .build(),
             HttpResponse.BodyHandlers.ofString())
 
