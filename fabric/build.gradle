@@ -1,6 +1,5 @@
 plugins {
     id 'fabric-loom'
-    id 'com.matthewprenger.cursegradle'
 }
 
 project.addCoreProject()
@@ -45,33 +44,23 @@ project.loom {
     }
 }
 
-if ((opc.hasPropertySet("curseApiKey") || opc.hasPropertySet("CURSEAPIKEY"))) {
-    project.curseforge { cf ->
-        cf.apiKey = opc.hasPropertySet("curseApiKey") ? opc.getProperty("curseApiKey") : opc.getProperty("CURSEAPIKEY")
+def hasCurseApiKey = opc.hasPropertySet("curseApiKey") || opc.hasPropertySet("CURSEAPIKEY")
 
-        project { cp ->
-            cp.id = "561059"
-            cp.addGameVersion "Fabric"
-            cp.addGameVersion "Java ${java.toolchain.languageVersion.get().asInt()}"
-            cp.addGameVersion(project.minecraftVersion)
-            cp.changelog = rootProject.file('changelog.md')
-            cp.changelogType = 'markdown'
-            cp.releaseType = 'release'
-
-            opc.getStringListProperty("additionalMinecraftVersions").each { v ->
-                cp.addGameVersion(v)
-            }
-
-            cp.mainArtifact(remapJar)
-
-            afterEvaluate {
-                uploadTask.dependsOn remapJar
-            }
-
-        }
-        options {
-            forgeGradleIntegration = false
-        }
+// CurseForge requires an Environment (Client/Server) selection on every upload
+// since 2026-07-15 (error 1021 otherwise). The old matthewprenger/CurseGradle
+// 1.4.0 cannot send it; the upload moved to gradle/scripts/curseforgeUpload.gradle.
+tasks.register('curseforge') { task ->
+    task.onlyIf { hasCurseApiKey }
+    task.dependsOn remapJar
+    task.doLast {
+        rootProject.ext.curseforgeUpload(
+                apiKey: hasCurseApiKey ? opc.getProperty("curseApiKey") ?: opc.getProperty("CURSEAPIKEY") : null,
+                projectId: 561059L,
+                artifactFile: remapJar.archiveFile.get().asFile,
+                versionNames: ["Fabric", "Java ${java.toolchain.languageVersion.get().asInt()}", project.minecraftVersion, "Client", "Server"] + opc.getStringListProperty("additionalMinecraftVersions"),
+                changelogFile: rootProject.file('changelog.md'),
+                releaseType: 'release'
+        )
     }
 }
 

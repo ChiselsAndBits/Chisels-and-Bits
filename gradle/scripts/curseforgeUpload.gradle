@@ -1,0 +1,121 @@
+// CurseForge upload helper — replaces matthewprenger/CurseGradle 1.4.0.
+//
+// Since 2026-07-15 CurseForge requires every Minecraft mod upload to select an
+// Environment version (Client and/or Server); uploads without one are rejected
+// with error 1021 ("You must select at least one version from the environment
+// group of versions").
+//
+// matthewprenger/CurseGradle 1.4.0 cannot send that selection: its name->id map
+// only keeps version types whose slug starts with "minecraft" or equals
+// "java"/"modloader" (the environment type is filtered out) and it throws on
+// unresolvable names. Darkhax CurseForgeGradle and LDTTeam tableau.curseforge
+// both support environments, but every 1.2.x/1.3.x release ships Java 25
+// bytecode while this branch builds with a Java 17 toolchain.
+//
+// This helper talks to the CurseForge API directly, using the same endpoints,
+// auth header and metadata field names the old plugin used, plus the required
+// environment selection. Version names are resolved to numeric ids, filtered to
+// type-correct candidates (minecraft versions, modloaders, java, environment),
+// so a name collision across game types cannot produce an invalid id.
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import java.nio.charset.StandardCharsets
+
+def API_BASE = 'https://minecraft.curseforge.com'
+
+ext.curseforgeUpload = { Map args ->
+    String apiKey = args.apiKey
+    long projectId = args.projectId
+    File artifactFile = args.artifactFile
+    List<String> versionNames = args.versionNames
+    File changelogFile = args.changelogFile
+    String releaseType = args.releaseType
+
+    if (apiKey == null || apiKey.trim().isEmpty()) {
+        throw new GradleException('curseforgeUpload: no CurseForge API key configured')
+    }
+    if (!artifactFile.exists()) {
+        throw new GradleException("curseforgeUpload: artifact ${artifactFile} does not exist")
+    }
+    if (!changelogFile.exists()) {
+        throw new GradleException("curseforgeUpload: changelog ${changelogFile} does not exist")
+    }
+
+    def client = HttpClient.newHttpClient()
+
+    // --- resolve version names to type-correct numeric ids -------------------
+    def typesJson = client.send(
+            HttpRequest.newBuilder(URI.create("$API_BASE/api/game/version-types"))
+                    .header('X-Api-Token', apiKey).GET().build(),
+            HttpResponse.BodyHandlers.ofString())
+    if (typesJson.statusCode() != 200) {
+        throw new GradleException("curseforgeUpload: version-types lookup failed (HTTP ${typesJson.statusCode()}): ${typesJson.body()}")
+    }
+    def types = new JsonSlurper().parseText(typesJson.body())
+    Set<String> allowedSlugs = types.collect { Map t -> (t.slug ?: t.name)?.toString()?.trim()?.toLowerCase() ?: '' }
+            .findAll { String s -> s.startsWith('minecraft') || s == 'java' || s == 'modloader' || s.contains('environment') }
+            .toSet()
+    Set<Integer> allowedTypeIds = types.findAll { Map t -> allowedSlugs.contains((t.slug ?: t.name)?.toString()?.trim()?.toLowerCase() ?: '') }
+            .collect { Map t -> t.id as Integer }
+
+    def versionsJson = client.send(
+            HttpRequest.newBuilder(URI.create("$API_BASE/api/game/versions"))
+                    .header('X-Api-Token', apiKey).GET().build(),
+            HttpResponse.BodyHandlers.ofString())
+    if (versionsJson.statusCode() != 200) {
+        throw new GradleException("curseforgeUpload: versions lookup failed (HTTP ${versionsJson.statusCode()}): ${versionsJson.body()}")
+    }
+    def versions = new JsonSlurper().parseText(versionsJson.body())
+    def candidates = versions.findAll { Map v -> allowedTypeIds.contains((v.gameVersionTypeID as Integer)) }
+    Map<String, Integer> nameToId = candidates.collectEntries { Map v -> [(v.name?.toString()?.trim() ?: ''), (v.id as Integer)] }
+
+    List<Integer> gameVersionIds = versionNames.collect { String name ->
+        Integer id = nameToId[name]
+        if (id == null) {
+            // case-insensitive fallback (CF has historically been inconsistent)
+            def match = candidates.find { Map v -> v.name?.toString()?.trim()?.equalsIgnoreCase(name) }
+            id = match ? (match.id as Integer) : null
+        }
+        if (id == null) {
+            throw new GradleException("curseforgeUpload: game version '${name}' not found among CurseForge's version types ${allowedSlugs}")
+        }
+        return id
+    }
+
+    // --- build metadata (same field names as the old plugin's JSON) ----------
+    String metadata = JsonOutput.toJson([
+            changelog    : changelogFile.text,
+            changelogType: 'markdown',
+            releaseType  : releaseType,
+            gameVersions : gameVersionIds
+    ])
+
+    // --- multipart upload -----------------------------------------------------
+    String boundary = "----CurseForgeUpload" + UUID.randomUUID().toString().replace("-", "")
+    def out = new ByteArrayOutputStream()
+    out.writeBytes("--$boundary\r\nContent-Disposition: form-data; name=\"metadata\"\r\nContent-Type: application/json\r\n\r\n".getBytes(StandardCharsets.UTF_8))
+    out.writeBytes(metadata.getBytes(StandardCharsets.UTF_8))
+    out.writeBytes("\r\n--$boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"${artifactFile.name}\"\r\nContent-Type: application/octet-stream\r\n\r\n".getBytes(StandardCharsets.UTF_8))
+    out.writeBytes(artifactFile.bytes)
+    out.writeBytes("\r\n--$boundary--\r\n".getBytes(StandardCharsets.UTF_8))
+
+    def uploadJson = client.send(
+            HttpRequest.newBuilder(URI.create("$API_BASE/api/projects/$projectId/upload-file"))
+                    .header('X-Api-Token', apiKey)
+                    .header('Content-Type', "multipart/form-data; boundary=$boundary")
+                    .POST(HttpRequest.BodyPublishers.ofBytes(out.toByteArray()))
+                    .build(),
+            HttpResponse.BodyHandlers.ofString())
+
+    String body = uploadJson.body()
+    if (uploadJson.statusCode() != 200 || body.contains('errorCode')) {
+        throw new GradleException("curseforgeUpload: upload to project $projectId failed (HTTP ${uploadJson.statusCode()}): $body")
+    }
+    project.logger.lifecycle("curseforgeUpload: uploaded ${artifactFile.name} to CurseForge project $projectId " +
+            "(gameVersionIds=${gameVersionIds}, release=$releaseType)")
+}

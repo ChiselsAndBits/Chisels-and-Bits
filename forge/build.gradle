@@ -2,7 +2,6 @@ plugins {
     id 'net.minecraftforge.gradle'
     id 'org.spongepowered.mixin'
     id 'org.parchmentmc.librarian.forgegradle'
-    id 'com.matthewprenger.cursegradle'
 }
 
 repositories.mavenLocal()
@@ -175,24 +174,23 @@ tasks.jarJar.archiveClassifier.set("");
 tasks.jar.archiveClassifier.set("slim");
 tasks.build.dependsOn tasks.jarJar
 
-if ((opc.hasPropertySet("curseApiKey") || opc.hasPropertySet("CURSEAPIKEY"))) {
-    project.curseforge { cf ->
-        cf.apiKey = opc.hasPropertySet("curseApiKey") ? opc.getProperty("curseApiKey") : opc.getProperty("CURSEAPIKEY")
+def hasCurseApiKey = opc.hasPropertySet("curseApiKey") || opc.hasPropertySet("CURSEAPIKEY")
 
-        project { cp ->
-            cp.id = "231095"
-            cp.addGameVersion "Java ${java.toolchain.languageVersion.get().asInt()}"
-            cp.addGameVersion(project.minecraftVersion)
-            cp.changelog = rootProject.file('changelog.md')
-            cp.changelogType = 'markdown'
-            cp.releaseType = 'release'
-
-            opc.getStringListProperty("additionalMinecraftVersions").each { v ->
-                cp.addGameVersion(v)
-            }
-
-            cp.mainArtifact(tasks.jarJar)
-        }
+// CurseForge requires an Environment (Client/Server) selection on every upload
+// since 2026-07-15 (error 1021 otherwise). The old matthewprenger/CurseGradle
+// 1.4.0 cannot send it; the upload moved to gradle/scripts/curseforgeUpload.gradle.
+tasks.register('curseforge') { task ->
+    task.onlyIf { hasCurseApiKey }
+    task.dependsOn tasks.jarJar
+    task.doLast {
+        rootProject.ext.curseforgeUpload(
+                apiKey: hasCurseApiKey ? opc.getProperty("curseApiKey") ?: opc.getProperty("CURSEAPIKEY") : null,
+                projectId: 231095L,
+                artifactFile: tasks.jarJar.archiveFile.get().asFile,
+                versionNames: ["Java ${java.toolchain.languageVersion.get().asInt()}", project.minecraftVersion, "Client", "Server"] + opc.getStringListProperty("additionalMinecraftVersions"),
+                changelogFile: rootProject.file('changelog.md'),
+                releaseType: 'release'
+        )
     }
 }
 

@@ -2,6 +2,7 @@ import org.apache.tools.ant.filters.ReplaceTokens
 
 apply from: 'gradle/scripts/git.gradle'
 apply from: 'gradle/scripts/util.gradle'
+apply from: 'gradle/scripts/curseforgeUpload.gradle'
 
 project.group = "mod.chiselsandbits"
 project.version =
