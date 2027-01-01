@@ -124,6 +124,13 @@ public final class ModCreativeTabs
                 output.acceptAll(ICreativeClipboardManager.getInstance().getClipboard()
                         .stream()
                         .map(IMultiStateItemStack::toBlockStack)
+                        .map(stack -> {
+                            // Forge rejects creative tab contents with a stack count other than 1
+                            // (ForgeHooks.onCreativeModeTabBuildContents). Persisted clipboard data
+                            // may contain stacks with a count greater than 1, so normalize for display.
+                            stack.setCount(1);
+                            return stack;
+                        })
                         .toList());
             })
             .build());

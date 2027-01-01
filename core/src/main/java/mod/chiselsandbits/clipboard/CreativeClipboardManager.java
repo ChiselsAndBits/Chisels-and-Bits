@@ -102,15 +102,26 @@ public final class CreativeClipboardManager implements ICreativeClipboardManager
             ModCreativeTabs.CLIPBOARD.get().displayItems = ItemStackLinkedSet.createTypeAndTagSet();
 
             cache.forEach(stack -> {
-                ModCreativeTabs.CLIPBOARD.get().displayItems.add(stack.toBlockStack());
+                ModCreativeTabs.CLIPBOARD.get().displayItems.add(toDisplayStack(stack));
             });
 
             if (Minecraft.getInstance().screen instanceof CreativeModeInventoryScreen screen) {
-                screen.refreshCurrentTabContents(this.cache.stream().map(IMultiStateItemStack::toBlockStack).toList());
+                screen.refreshCurrentTabContents(this.cache.stream().map(CreativeClipboardManager::toDisplayStack).toList());
             }
         } catch (Exception e) {
             LOGGER.error("Failed to update creative tab", e);
         }
+    }
+
+    /**
+     * Forge requires every item displayed in a creative tab to have a stack count of exactly one
+     * ({@code ForgeHooks.onCreativeModeTabBuildContents} throws otherwise). Clipboard entries are
+     * persisted to disk and may carry a stack count greater than one, so normalize the count for display.
+     */
+    private static ItemStack toDisplayStack(final IMultiStateItemStack entry) {
+        final ItemStack stack = entry.toBlockStack();
+        stack.setCount(1);
+        return stack;
     }
 
 
